@@ -300,3 +300,12 @@ main{padding-bottom:4rem;min-height:60vh}
 #yt iframe{display:block;width:100%;aspect-ratio:16/9;max-height:74vh;border:0;background:#000}
 #yt p{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:space-between;margin:.7rem 0 0;line-height:1.5}#yt p a{color:#f2cf74}
 #yt.fb{width:min(420px,94vw)}#yt.fb iframe{aspect-ratio:9/16;max-height:72vh}
+
+/* 文章照片：電腦上不要佔滿整個畫面；點一下看大圖 */
+.content img{width:auto!important;height:auto!important;max-width:100%;max-height:min(440px,58vh);border-radius:4px}
+.content p:has(>img:only-child),.content p:has(>a>img:only-child){text-align:center}
+.content p>img:only-child,.content figure img{margin-inline:auto}
+.content img.zoomable{cursor:zoom-in}
+#pic{width:auto;max-width:96vw;max-height:96vh;border:0;padding:0;background:none;cursor:zoom-out}#pic::backdrop{background:rgba(30,26,20,.85)}#pic img{display:block;max-width:96vw;max-height:94vh;border-radius:4px}
+@media (max-width:900px){.content img{max-height:70vh}}
+@media (min-width:901px){.content p:has(>img~img){text-align:center}.content p:has(>img~img)>img{max-width:calc(50% - .4rem);margin:.15rem}}

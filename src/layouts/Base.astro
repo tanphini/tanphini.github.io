@@ -93,5 +93,18 @@ const full = title ? `${title}｜${SITE.title}` : `${SITE.name}｜${SITE.title}`
       d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
     })();
   </script>
+  <dialog id="pic" aria-label="看大圖"><img alt="" /></dialog>
+  <script is:inline>
+    (() => {
+      const d = document.getElementById('pic'); if (!d.showModal) return;
+      document.querySelectorAll('.content img').forEach((i) => {
+        if (i.closest('a')) return;
+        const mark = () => { if (i.naturalWidth > i.clientWidth * 1.15) i.classList.add('zoomable'); };
+        i.complete ? mark() : i.addEventListener('load', mark);
+        i.addEventListener('click', () => { if (!i.classList.contains('zoomable')) return; d.firstElementChild.src = i.src; d.firstElementChild.alt = i.alt; d.showModal(); });
+      });
+      d.addEventListener('click', () => d.close());
+    })();
+  </script>
 </body>
 </html>
