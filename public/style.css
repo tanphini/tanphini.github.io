@@ -293,3 +293,10 @@ main{padding-bottom:4rem;min-height:60vh}
 .content p>img[style*="float"]{float:none!important;display:block;margin:0 auto}
 .content p.item>span:last-child:has(img){flex:1 1 100%}
 .post-head h1,.content h2,.content h3,.row h3,.evs h3{word-break:keep-all;overflow-wrap:anywhere}
+
+/* 影片播放視窗 */
+#yt{width:min(960px,94vw);max-width:none;border:0;border-radius:8px;padding:.6rem .8rem .9rem;background:var(--dark);color:#fffdf7}
+#yt::backdrop{background:rgba(30,26,20,.8)}#yt form{text-align:right;margin:0}#yt button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:.4rem .5rem}
+#yt iframe{display:block;width:100%;aspect-ratio:16/9;max-height:74vh;border:0;background:#000}
+#yt p{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:space-between;margin:.7rem 0 0;line-height:1.5}#yt p a{color:#f2cf74}
+#yt.fb{width:min(420px,94vw)}#yt.fb iframe{aspect-ratio:9/16;max-height:72vh}

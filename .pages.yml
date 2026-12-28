@@ -229,7 +229,8 @@ content:
               collapsible: { collapsed: true, summary: '{fields.title}' }
             fields:
               - { name: title, label: 標題, type: string, required: true }
-              - { name: url, label: YouTube 網址, type: string, required: true }
+              - { name: url, label: 影片網址, type: string, required: true, description: YouTube 或公開的臉書影片 }
+              - { name: cover, label: 封面圖, type: string, description: 只有臉書影片要填，例如：/images/檔名.jpg }
               - { name: credit, label: 說明, type: string, description: 例如：擔任：鼓 }
               - { name: home, label: 也放在首頁「最近的演出」, type: boolean, default: false }
       - name: stage

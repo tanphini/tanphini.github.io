@@ -45,7 +45,7 @@ const works = WORKS.slice(0, 6);
   <section class="block full band-dark"><div class="wrap">
     <h2>最近的演出</h2>
     <div class="reel">{live.map((v) => (
-      <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener"><div class="play"><img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" /></div><b>{v.title}</b><small>{v.credit}</small></a>
+      <a href={v.link} target="_blank" rel="noopener"><div class="play"><img src={v.img} alt="" loading="lazy" /></div><b>{v.title}</b><small>{v.credit}</small></a>
     ))}</div>
     <p><a class="more-link" href="/arts/">看全部影片與曲牌</a></p>
   </div></section>

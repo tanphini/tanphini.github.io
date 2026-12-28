@@ -46,7 +46,9 @@ export const EVENTS = (() => { try { return JSON.parse(fs.readFileSync(path.join
 
 const read = (k) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'videos', `${k}.json`), 'utf8')).items || []; } catch (e) { console.warn(`⚠ 影片清單 ${k} 讀不到：${e.message}`); return []; } };
 export const ytId = (u = '') => String(u).match(/(?:v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)?.[1];
-const videos = (k) => read(k).flatMap((v) => { const id = ytId(v.url); if (!id || !v.title) { console.warn(`⚠ 影片略過（網址或標題有問題）：${v.title || v.url}`); return []; } return [{ ...v, id }]; });
+// 也收公開的臉書影片（要另外給封面圖 cover）
+const fbUrl = (u = '') => (/^https:\/\/(www\.|m\.)?facebook\.com\/.*(videos|reel|watch|share)/.test(u) ? u : '');
+const videos = (k) => read(k).flatMap((v) => { const id = ytId(v.url); if (!id && fbUrl(v.url) && v.title) return [{ ...v, id: '', link: v.url, img: v.cover || '/og.png' }]; if (!id || !v.title) { console.warn(`⚠ 影片略過（網址或標題有問題）：${v.title || v.url}`); return []; } return [{ ...v, id, link: `https://www.youtube.com/watch?v=${id}`, img: `https://i.ytimg.com/vi/${id}/mqdefault.jpg` }]; });
 // 同一首曲子歸在一起，依第一次出現的順序
 const tunes = (k) => {
   const m = new Map();

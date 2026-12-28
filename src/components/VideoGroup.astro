@@ -8,8 +8,8 @@ const rest = list.slice(first.length);
   {g.note && <p class="small">{g.note}</p>}
   {[first, rest].map((part, i) => {
     const cards = part.map((v) => (
-      <a class="vcard" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">
-        <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" />
+      <a class="vcard" href={v.link || `https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">
+        <img src={v.img || `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" />
         <span>{v.title}</span>
         {v.credit && <small>{v.credit}</small>}
       </a>

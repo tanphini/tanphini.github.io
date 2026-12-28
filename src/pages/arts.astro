@@ -39,7 +39,7 @@ const related = ALL.filter((p) => p.arts);
     <h2 class="section-title">北管曲牌<small>　{count(VIDEOS.qupai) + count(VIDEOS.opening)} 部</small></h2>
     <p class="small">演奏：陳宥仁老師與陳品怡，通常由老師負責旋律、我負責打擊樂器；部分是參加排場時的團體演奏。可以用播放器連續聽，或點下面的管門看單支影片。</p>
     <div class="player">
-      <iframe src={`https://www.youtube-nocookie.com/embed/videoseries?list=${PLAYLIST}`} title="北管曲牌演奏公開版" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <iframe src={`https://www.youtube.com/embed/videoseries?list=${PLAYLIST}`} title="北管曲牌演奏公開版" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <TuneList rows={VIDEOS.qupai} />
     <h3 class="sub-title">開場樂、過場樂與其他</h3>
@@ -60,8 +60,8 @@ const related = ALL.filter((p) => p.arts);
       <div class="troupe"><ul class="cv">{BACKSTAGE.map((i) => <li><time>{i.y}</time><span>{i.url ? <a href={i.url}>{i.t}</a> : i.t}</span></li>)}</ul></div>
     </div>
     <div class="vgrid backstage">{of('backstage').map((v) => (
-      <a class="vcard" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">
-        <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" />
+      <a class="vcard" href={v.link} target="_blank" rel="noopener">
+        <img src={v.img} alt="" loading="lazy" />
         <span>{v.title}</span><small>{v.credit}</small>
       </a>))}</div>
   </section>

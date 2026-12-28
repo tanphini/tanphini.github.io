@@ -67,5 +67,31 @@ const full = title ? `${title}｜${SITE.title}` : `${SITE.name}｜${SITE.title}`
     })();
   </script>
   <script is:inline>document.querySelector('.top [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });</script>
+  <dialog id="yt" aria-label="影片播放"><form method="dialog"><button aria-label="關閉影片">關閉 ✕</button></form><div class="yt-box"></div><p><b></b><a target="_blank" rel="noopener">到 YouTube 觀看</a></p></dialog>
+  <script is:inline>
+    // 點 YouTube 影片連結時，直接在網站裡播放；按住 Ctrl 或中鍵仍可開新分頁
+    (() => {
+      const d = document.getElementById('yt'), box = d.querySelector('.yt-box');
+      if (!d.showModal) return;
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a || d.contains(a) || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+        const m = a.href.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/)|youtu\.be\/)([\w-]{11})/);
+        const fb = /^https:\/\/www\.facebook\.com\/[^?#]*\/videos\/\d+/.test(a.href);
+        if (!m && !fb) return;
+        e.preventDefault();
+        const t = (a.title || a.querySelector('span')?.textContent || a.textContent).trim();
+        const f = document.createElement('iframe');
+        f.src = m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1` : `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(a.href)}&show_text=false&autoplay=true`;
+        d.classList.toggle('fb', fb);
+        f.title = t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(f);
+        d.querySelector('p b').textContent = /^https?:/.test(t) ? '' : t; d.querySelector('p a').href = a.href; d.querySelector('p a').textContent = fb ? '到臉書觀看' : '到 YouTube 觀看';
+        d.showModal();
+      });
+      d.addEventListener('close', () => box.replaceChildren());
+      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    })();
+  </script>
 </body>
 </html>
