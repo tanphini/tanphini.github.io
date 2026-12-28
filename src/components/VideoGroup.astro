@@ -1,0 +1,25 @@
+---
+const { g, list, limit = 8, hidden = [], hiddenLabel = '' } = Astro.props;
+const first = list.length > limit + 2 ? list.slice(0, limit) : list;
+const rest = list.slice(first.length);
+---
+<section id={g.key} class="vgroup">
+  <h2 class="section-title">{g.label}<small>　{list.length} 部</small></h2>
+  {g.note && <p class="small">{g.note}</p>}
+  {[first, rest].map((part, i) => {
+    const cards = part.map((v) => (
+      <a class="vcard" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">
+        <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" />
+        <span>{v.title}</span>
+        {v.credit && <small>{v.credit}</small>}
+      </a>
+    ));
+    if (i === 0) return <div class="vgrid">{cards}</div>;
+    return part.length > 0 && <details class="more"><summary>再看其他 {part.length} 部</summary><div class="vgrid">{cards}</div></details>;
+  })}
+  {hidden.length > 0 && (
+    <details class="deep"><summary>{hiddenLabel}</summary>
+      <ul>{hidden.map((v) => <li><a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">{v.title}</a></li>)}</ul>
+    </details>
+  )}
+</section>

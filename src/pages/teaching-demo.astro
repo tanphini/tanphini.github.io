@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import VideoGroup from '../components/VideoGroup.astro';
+import { ALL } from '../site.js';
+const PLAYLIST = 'PL6cTZFBwOm_mF6Pgjbl6k8tQ8WUDHJHYq';
+const demos = [
+  { id: 'ZtjSXStG4ts', title: '一下（B2）康軒第四課　阿婆買菜' },
+  { id: 'IXi9XiK0gfw', title: '二下（B4）真平第四課　西北雨' },
+  { id: 'KJG22SHZSp8', title: '三下（B6）真平第二課　露營' },
+  { id: 'K50IT5N5Ff4', title: '四下（B8）康軒第四課　青紅燈' },
+  { id: '5aeUEv4UQM0', title: '五下（B10）康軒第一課　捏麵尪仔' },
+  { id: '_vdpnAvKe7E', title: '六下（B12）真平第四課　我已經大漢' },
+];
+const g = { key: 'demo', label: '試教影片', note: '' };
+const IDS = ['913691688259655021', '8232413388', '8232135003', '8232135051'];
+const related = ALL.filter((p) => IDS.includes(p.id));
+---
+<Base noindex title="台語試教影片" description="陳品怡2022年準備高雄市國小本土語教師甄試的台語試教影片，一到六年級各一課。">
+  <header class="page-top">
+    <div><h1>台語試教影片</h1>
+    <p>2022 年準備高雄市國小本土語教師甄試時錄的試教影片，一到六年級各一課，每部約 10 分鐘。</p>
+    <p><a class="btn" href={`https://www.youtube.com/playlist?list=${PLAYLIST}`} target="_blank" rel="noopener">在 YouTube 開啟播放清單</a></p></div>
+  </header>
+  <VideoGroup g={g} list={demos} />
+  <section id="posts">
+    <h2 class="section-title">教甄複試相關文章</h2>
+    <div class="rows">{related.map((p) => <Card p={p} />)}</div>
+  </section>
+</Base>

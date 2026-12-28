@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { CATEGORIES } from '../site.js';
+---
+<Base title="找不到這一頁" noindex={true}>
+  <header class="page-head band c-taigi"><h1>找不到這一頁</h1><p>網址可能打錯了，或文章沒有搬過來。可以回首頁搜尋，或從下面的分類找。</p><p><a class="btn" href="/">回首頁搜尋</a></p></header>
+  <section class="cats">{CATEGORIES.map((c) => <a class={`cat c-${c.slug}`} href={`/category/${c.slug}/`}><b>{c.label}</b><small>{c.note}</small></a>)}</section>
+</Base>

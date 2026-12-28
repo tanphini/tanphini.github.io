@@ -1,0 +1,21 @@
+---
+import reels from '../data/reels.json';
+import { ALL, inCat } from '../site.js';
+const { k } = Astro.props;
+// 手選的舊活動照（reels.json）之外，SINCE 之後的新文章只要有照片就自動排到最前面，最多 18 張
+const SINCE = '2026-12-24';
+const fresh = ALL.filter((p) => p.date > SINCE && p.thumb && inCat(p, k))
+  .map((p) => ({ src: p.thumb, cap: p.title.length > 18 ? p.title.slice(0, 18) + '…' : p.title, url: p.url }));
+const list = [...fresh, ...(reels[k] || [])].slice(0, 18);
+const sets = [false, true];
+---
+{list.length > 0 && (
+  <section class="film full" aria-label="活動照片" style={`--n:${list.length}`}>
+    <input type="checkbox" id="film-stop" class="film-stop" /><label for="film-stop"><span>暫停</span><span>繼續播放</span></label>
+    <div class="film-view"><div class="film-track">
+      {sets.map((copy) => <ul aria-hidden={copy ? 'true' : undefined}>{list.map((p) => (
+        <li>{p.url ? <a href={p.url} tabindex={copy ? -1 : undefined} {...(p.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><img src={p.src} width={p.w} height={p.h} alt="" /><span>{p.cap}</span></a> : <div><img src={p.src} width={p.w} height={p.h} alt="" /><span>{p.cap}</span></div>}</li>
+      ))}</ul>)}
+    </div></div>
+  </section>
+)}

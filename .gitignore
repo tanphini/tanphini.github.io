@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.astro/
+設定密碼頁.html

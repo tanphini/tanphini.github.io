@@ -1,0 +1,955 @@
+---
+title: 新版教育部台語辭典進階語法查詢功能
+date: 2025-01-24
+category: tools
+tags: []
+cover: /images/pimg.1px.tw_ek7y7_1695437471-3970830095-g.png
+---
+  <p><span><span>教育部台語辭典目前使用的查詢方式是以 REGEX 的理路來寫，步驟如下</span></span><br>
+&nbsp;</p>
+
+<div><span>臺羅拼音查詢注意事項<br>
+比對的對象為臺羅數字版，第1、4聲也須完整寫出（如：sai1、iat4）。使用正規表達式查詢時，若需要在表達式中包含該音節的末尾，則必須將聲調數字包含在內。</span></div>
+
+<p><span>例：用「iat4$」查詢結尾是iat的詞，因為有使用「$」表達整個詞的結尾，因此須寫出「4」才能正確查詢。若輸入「iat$」則會查無結果。<br>
+例：用「^ti1 .+」查詢首字為「ti」，後面有其他任意音節的詞，因為有使用空白來表達「ti1」此音節的結尾，因此需寫出「1」才能正確查詢。若輸入「^ti .+」則會查無結果。<br>
+為避免在一般查詢時，因連字符差異造成查無結果，比對的臺羅數字版將所有連字符都替換成空白。因此，以正規表達式查詢時，音節間須為空白，不可用連字符。</span></p>
+
+<p><span>例：用「h(ue|e)2 tshia」可以查詢到「hué-tshia」、「hé-tshia」。若輸入「h(ue|e)2-tshia」則會查無結果。<br>
+符號說明<br>
+此處介紹常用的特殊符號及辭典查詢情境，完整符號說明請參考Python正規表達式文件。</span></p>
+
+<p>&nbsp;</p>
+
+<p><span>【.】：代表有一個任何的字元。</span></p>
+
+<p><span>輸入「袂.得」，查詢「袂」、「得」兩字中間有任何一個字元的詞目，如「袂用得」、「袂堪得」、「痚呴袂忍得嗽。」</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="479" src="/images/pimg.1px.tw_ek7y7_1695437471-3970830095-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>【^】：置於表達式開頭，查詢以此開頭的字詞。</span></p>
+
+<p><span>輸入「^食」，可查詢到「食」、「食物」、「食品」、「食暗」；輸入「^phin」可查詢到「phín」、「phìng-kim」、「phīnn-á」。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="325" src="/images/pimg.1px.tw_ek7y7_1695437537-2030189502-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>【$】：置於表達式結尾，查詢以此結尾的字詞。</span></p>
+
+<p><span>輸入「尾$」可查詢到「後尾」、「菜尾」、「躡跤尾」；輸入「iat4$」可查詢到「phiat」、「oo-pe̍h-tshiat」、「phah-tsiat」。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="357" src="/images/pimg.1px.tw_ek7y7_1695437714-3621464117-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>【[ ]】：比對符合括號內表達式的任何1個字元。</span></p>
+
+<p><span>有下列幾種用法：</span></p>
+
+<p><span>1.直接指定括號內的字元。</span></p>
+
+<p><span>輸入「^si[aptk][14]$」可查詢到「sia」、「sip」、「sit」、「sik」，聲調為第1聲或第4聲，但不會查詢到「siap」、「siak」、「siat」。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="353" src="/images/pimg.1px.tw_ek7y7_1695437740-931764711-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p><span>2.括號內的字元用範圍表示，如[a-z]、[1-9]。</span></p>
+
+<p><span>輸入「^pa[1-9]$」可查詢到「pa」、「pá」、「pà」、「pâ」、「pā」。[1-9] 亦可用 [\d] （代表0~9任一個數字字元）替代。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="369" src="/images/pimg.1px.tw_ek7y7_1695437760-1362995386-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>3.用^排除指定的字元。</span></p>
+
+<p><span>輸入「[^pb]uat」，可查詢到「gua̍t」、「bô-huat」、「pì-kuat」，但不會查詢到「pua̍t-á」、「bua̍t」。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="337" src="/images/pimg.1px.tw_ek7y7_1695437786-613059866-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>4.用^排除特定範圍的字元。</span></p>
+
+<p><span>輸入「[^a-z]hian」，可查詢到「a-hiann」、「bîng-hián」、「hiáng」，但不會查詢到「phiàn」、「khián」、「tshiâng」等等h前方還有其他字母的組合。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="323" src="/images/pimg.1px.tw_ek7y7_1695437808-560629286-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>【(A|B)】：同時查詢AB兩種字串，例如不同腔調的音讀。</span></p>
+
+<p><span>輸入「h(ue|e)2 tshia」，可查詢到「hué-tshia」、「hé-tshia」。</span></p>
+
+<p><span>注意：「|」符號，若是使用在前一項的「[ ]」內，是代表「|」字元本身，無特殊意義，在辭典內會查無結果。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="346" src="/images/pimg.1px.tw_ek7y7_1695437830-3167891355-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>【?】：前方的表達式出現0次或1次。</span></p>
+
+<p><span>輸入「蒜仔?」，可查詢到「蒜」、「蒜仔」、「蒜仔花」、「蒜茸」；輸入「tsah?[34]」，可查詢到「tsà」、「tsah」。前一項的範例也可以使用「hu?e2 tshia 」來查詢。</span></p>
+
+<p><span>注意：此符號作用範圍是前一個表達式，若沒有使用括號，是代表前1個字元出現0次或1次。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="292" src="/images/pimg.1px.tw_ek7y7_1695437850-696819774-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>【*】：前方的表達式出現0次或1次以上。</span></p>
+
+<p><span>常用的用法是用.*代表有一個以上的任何字元或沒有任何字元。輸入「.*飯$」，可查詢到「滷肉飯」、「凊飯」、「飯」等。</span></p>
+
+<p><span>注意：此符號作用範圍是前一個表達式，若沒有使用括號，是代表前1個字元出現0次或1次以上。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="402" src="/images/pimg.1px.tw_ek7y7_1695437871-4191941059-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p><span>【\1 \2】：配合用括號「()」框起來的範圍，比對有重複的內容。</span></p>
+
+<p><span>輸入「紅(.)\1」，\1代表第一個括號(.)比對到的部分（任意一個字元），可查詢到「ABB」的組合如「紅記記」、「紅絳絳」等。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="141" src="/images/pimg.1px.tw_ek7y7_1695437892-1747903786-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p><span>輸入「(.)\1(.)\2」，可查詢到「AABB」構詞的詞目；輸入「(.)(.)\1\2」可查詢到「ABAB」構詞的詞目。</span></p>
+
+<p><img alt="新版教育部閩南語常用詞辭典查詢方式" height="366" src="/images/pimg.1px.tw_ek7y7_1695437916-2671056160-g.png" title="新版教育部閩南語常用詞辭典查詢方式" width="600"></p>
+
+<p>&nbsp;</p><p><span>舉例~比論講：<span><span style="background-color:#FFFF00">我若是欲揣任何的菜</span></span></span></p>
+
+<p><img alt="新版教育部台語辭典進階語法查詢功能" height="226" src="/images/pimg.1px.tw_ek7y7_1737705690-3949157063-g.png" title="新版教育部台語辭典進階語法查詢功能" width="325"></p>
+
+<p><span>2.佇教典查詢位置輸入正規表達式：<span><span style="background-color:#FFFF00">菜$</span></span></span></p>
+
+<p><img alt="新版教育部台語辭典進階語法查詢功能" height="211" src="/images/pimg.1px.tw_ek7y7_1737705725-1629227468-g.png" title="新版教育部台語辭典進階語法查詢功能" width="296"></p>
+
+<p><span>3.<span>就會當揣著有佮<span style="background-color:#FFFF00">菜</span>的台語詞</span></span></p>
+
+<p><img alt="新版教育部台語辭典進階語法查詢功能" height="334" src="/images/pimg.1px.tw_ek7y7_1737705767-1248057526-g.png" title="新版教育部台語辭典進階語法查詢功能" width="600"></p>
+
+<p>&nbsp;</p>
+
+<p>若是有一工想欲查詢各種條件的台語詞，語法袂曉寫嘛無要緊，以下一寡簡單的範例會當予逐家參考看覓，點相關的連結就會當看著需要的資料，有需要的人會當直接點網址入去看。</p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:none">
+	<tbody>
+		<tr style="height:21px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:21px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><strong><span>我若是欲揣</span></strong></span></p>
+			</td>
+			<td style="width:321px;border:solid windowtext 1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt;height:21px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><strong><span>正規表達式</span></strong></span></p>
+			</td>
+			<td style="width:359px;border:solid windowtext 1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt;height:21px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><strong><span>網址</span></strong></span></p>
+			</td>
+			<td style="width:204px;border:solid windowtext 1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt;height:21px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><strong><span>例如</span></strong></span></p>
+			</td>
+		</tr>
+		<tr style="height:61px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:61px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣任何的菜</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:61px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>菜<span>$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:61px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%E8%8F%9C%24"><span>(48)</span><span><span><span>菜$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:61px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>紅菜、鹹菜</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣中央是「仔」的詞</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>(</span></span><span>前後無限制字數<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>.</span></span><span>仔<span>.</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=.%E4%BB%94."><span>(320).</span><span><span><span>仔.-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>鴨仔囝、鴨雄仔聲</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣中央是「仔」的詞</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>(</span></span><span>限制三字詞<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^.</span></span><span>仔<span>.$</span></span></p>
+
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E.%E4%BB%94.%24"><span>(205)^.</span><span><span><span>仔.$-</span></span></span><span><span><span>用臺<span>灣台語查詞目 -</span></span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>鴨仔囝、鴨仔癉</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣「頭」囥頭前的詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^</span></span><span>頭</span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%E9%A0%AD"><span>(67)^</span><span><span><span>頭-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>頭仔、頭目鳥、頭燒燒，尾冷冷。</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣「頭」囥後壁的詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>頭<span>$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%E9%A0%AD%24"><span>(215)</span><span><span><span>頭$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>尪仔頭、紅蔥仔頭、淡水漁人碼頭</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣單字詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^.$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E.%24"><span>(6321)^.$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>阿、仔</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣雙字詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^..$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E..%24&amp;iahbe=3"><span>(14228)^..$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>阿母、阿兄</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣四字詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^….$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E....%24"><span>(3053)^....$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td rowspan="3" style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>阿里不達、阿不倒仔</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣四字詞</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>(</span></span><span>排除羅馬字<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^a-z]...$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5Ea-z%5D...%24%C2%A0"><span>(711)^[^a-z]...$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣包含俗諺語的四字詞（結尾的句號有也好無也好）</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^a-z]...</span></span><span>。<span>?$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5Ea-z%5D...%E3%80%82%3F%24&amp;iahbe=1"><span>(717)^[^a-z]...</span><span><span><span>。?$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣四字詞</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>(</span></span><span>排除羅馬字，上尾字是「仔」<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^a-z]..</span></span><span>仔<span>$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5Ea-z%5D..%E4%BB%94%24"><span>(110)^[^a-z]..</span><span><span><span>仔$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>阿不倒仔、愛睏藥仔</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣四音節詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^ ]+ [^ ]+ [^ ]+ [^ ]+$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5E+%5D%2B+%5B%5E+%5D%2B+%5B%5E+%5D%2B+%5B%5E+%5D%2B%24"><span>(726)^[^ ]+ [^ ]+ [^ ]+ [^ ]+$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>阿里不達、阿不倒仔<span>(</span>閣揣會著外來語詞「<span>tsioo-kóo-lè-tòo</span>」<span>)</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣俗諺語、熟語</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>。</span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%E3%80%82"><span>(388)</span><span><span><span>。-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>臭焦補無熟。<span>(</span>藏佇「掩來扯去」詞目內底<span>)</span>、鴨仔聽雷。</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>有「菜」字的俗諺</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>[</span></span><span>菜<span>].*</span>。<span>$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5B%E8%8F%9C%5D.*%E3%80%82%24"><span>(7)[</span><span><span><span>菜].*</span></span></span><span><span><span>。$-</span></span></span><span><span><span>用<span>臺灣台語查詞目 -</span></span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>目睭花花，匏仔看做菜瓜。六月芥菜假有心。</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣色水詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>[</span></span><span>紅黃青綠藍紫烏白<span>]</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5B%E7%B4%85%E9%BB%83%E9%9D%92%E7%B6%A0%E8%97%8D%E7%B4%AB%E7%83%8F%E7%99%BD%5D"><span>(349)[</span><span><span><span>紅黃青綠藍紫烏白]-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>紅、紅肉李</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>十二生相</span></p>
+
+			<p style="margin-bottom:0cm;"><span>俗諺語</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>[</span></span><span>鼠牛虎兔龍蛇馬羊猴雞狗豬<span>].*</span>。<span>$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5B%E9%BC%A0%E7%89%9B%E8%99%8E%E5%85%94%E9%BE%8D%E8%9B%87%E9%A6%AC%E7%BE%8A%E7%8C%B4%E9%9B%9E%E7%8B%97%E8%B1%AC%5D.*%E3%80%82%24+"><span>(57)[</span><span><span><span>鼠牛虎兔龍蛇馬羊猴雞狗豬].*</span></span></span><span><span><span>。$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>䆀猴</span><span><span>&#133269;</span></span><span>欠數。慢牛厚屎尿。</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>跤手四字詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^.</span></span><span>跤<span>.</span>手<span>$</span></span></p>
+
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E.%E8%B7%A4.%E6%89%8B%24"><span>(9)^.</span><span><span><span>跤.</span></span></span><span><span><span>手$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>經跤經手、起跤動手</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>有無四字詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^<span style="background:yellow">[</span></span></span><span style="background:yellow"><span>有無<span>].[</span>有無<span>]</span></span></span><span><span>.$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%E6%9C%89%E7%84%A1%5D.%5B%E6%9C%89%E7%84%A1%5D.%24"><span>(22)^[</span><span><span><span>有無].[</span></span></span><span><span><span>有無].$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>無某無猴、有空無榫</span></p>
+			</td>
+		</tr>
+		<tr style="height:62px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>天地詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>[</span></span><span>天地<span>].*[</span>天地<span>]</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5B%E5%A4%A9%E5%9C%B0%5D.*%5B%E5%A4%A9%E5%9C%B0%5D"><span>(7)[</span><span><span><span>天地].*[</span></span></span><span><span><span>天地]-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:62px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>烏天暗地、天反地亂</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>AA</span>詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(.)\1$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29%5C1%24"><span>(103)^(.)\1$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>慢慢、萬萬</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>AAA</span>詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(.)\1\1$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29%5C1%5C1%24"><span>(1)^(.)\1\1$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>仁仁仁</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>AAB</span>詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(.)\1$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29%5C1.%24"><span>(83)^(.)\1.$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>慢慢仔、密密是</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>AA</span>仔詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>：<span>^(.)\1</span>仔<span>$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29%5C1%E4%BB%94%24"><span>(19)^(.)\1</span><span><span><span>仔$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>慢慢仔、微微仔</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>ABA</span>詞</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>(</span></span><span>其實有包含<span>AAA)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(.).\1$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29.%5C1%24"><span>(15)^(.).\1$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>未曾未、現拄現</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>AABB</span>詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(.)\1(.)\2$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29%5C1%28.%29%5C2%24"><span>(27)^(.)\1(.)\2$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>茫茫渺渺、挨挨陣陣</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>ABBA</span>詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(.)(.)\2\1$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29%28.%29%5C2%5C1%24"><span>(1)^(.)(.)\2\1$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>省事事省</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>ABCB</span>詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(.)(.)(.)\2$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29%28.%29%28.%29%5C2%24"><span>(15)^(.)(.)(.)\2$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td rowspan="2" style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>袂博假博、好死毋死</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^.(.).\1$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E.%28.%29.%5C1%24"><span>(15)^.(.).\1$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>ABAB</span>詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(.)(.)\1\2</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28.%29%28.%29%5C1%5C2"><span>(4)^(.)(.)\1\2-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td rowspan="2" style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>如此如此、馬西馬西</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(..)\1$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28..%29%5C1%24"><span>(2)^(..)\1$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣色水<span>ABB</span>詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[</span></span><span>紅黃青綠藍紫烏白<span>](.)\1$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=+%5E%5B%E7%B4%85%E9%BB%83%E9%9D%92%E7%B6%A0%E8%97%8D%E7%B4%AB%E7%83%8F%E7%99%BD%5D%28.%29%5C1%24"><span>(10)^[</span><span><span><span>紅黃青綠藍紫烏白](.)\1$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>紅記記、黃錦錦</span></p>
+			</td>
+		</tr>
+		<tr style="height:19px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣頭一字佮第三字攏是數字詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[</span></span><span>一二三四五六七八九十<span>].[</span>一二三四五六七八九 十<span>].$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E4%B8%83%E5%85%AB%E4%B9%9D%E5%8D%81%5D.%5B%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E4%B8%83%E5%85%AB%E4%B9%9D+%E5%8D%81%5D.%24"><span>(14)^[</span><span><span><span>一二三四五六七八九十].[</span></span></span><span><span><span>一二三四五六七八九</span></span></span> <span><span><span>十].$-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:19px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>一必一中、&nbsp;&nbsp;&nbsp; 二步七仔</span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣三个以上數字詞<span>(</span>會使佇隔壁<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>[</span></span><span>一二三四五六七八九十<span>].*[</span>一二三四五六七八九 十<span>].*[</span>一二三四五六七八九十</span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5B%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E4%B8%83%E5%85%AB%E4%B9%9D%E5%8D%81%5D.*%5B%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E4%B8%83%E5%85%AB%E4%B9%9D+%E5%8D%81%5D.*%5B%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E4%B8%83%E5%85%AB%E4%B9%9D%E5%8D%81%5D"><span>(14)[</span><span><span><span>一二三四五六七八九十].*[</span></span></span><span><span><span>一二三四五六七八九</span></span></span> <span><span><span>十].*[</span></span></span><span><span><span>一二三四五六七八九十]-</span></span></span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>五四三、二二八公園</span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣三个以上數字詞<span>(</span>袂使佇隔壁<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>[</span></span><span>一二三四五六七八九十<span>].+[</span>一二三四五六七八九 十<span>].+[</span>一二三四五六七八九十<span>]</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>暗頓減食一口，活甲九十九。一代親，二代表，三代毋捌了了。</span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>羅馬字理路</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣兩个音節</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^ ]+ [^ ]+$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5E+%5D%2B+%5B%5E+%5D%2B%24"><span>(14228)^[^ ]+ [^ ]+$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>阿母、阿兄</span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>限制聲調</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣第三調結尾的詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>3$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=3%24"><span>(3166)3$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>亞鉛線<span>suann3</span>、鴉片<span>phian3</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>兩个第四調音節</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^ ]+4 [^ ]+4$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5E+%5D%2B4+%5B%5E+%5D%2B4%24"><span>(131)^[^ ]+4 [^ ]+4$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>鴨鵤<span>ah-kak&nbsp;&nbsp;&nbsp; </span>齷齪<span>ak-tsak</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>兩个入聲音節</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^ ]+[48][^]+[48]$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5E+%5D%2B%5B48%5D+%5B%5E+%5D%2B%5B48%5D%24"><span>(414)^[^ ]+[48] [^ ]+[48]$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>鴨鵤<span>ah-kak&nbsp;&nbsp;&nbsp; </span>曷著<span>a</span></span><span><span>̍</span></span><span><span>h-tio</span></span><span><span>̍</span></span><span><span>h</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>排除<span>h</span>尾</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^ ]+[^h][48] [^ ]+[48]$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5E+%5D%2B%5B%5Eh%5D%5B48%5D+%5B%5E+%5D%2B%5B48%5D%24"><span>(295)^[^ ]+[^h][48] [^ ]+[48]$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>齷齪<span>ak-tsak&nbsp;&nbsp;&nbsp; </span>壓力<span>ap-li</span></span><span><span>̍</span></span><span><span>k</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>聲母</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣<span>tsh</span>聲母的詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>tsh[^ ]+</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=tsh%5B%5E+%5D%2B"><span>(2769)tsh[^ ]+-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>鴨母喙<span>tshuì &nbsp;&nbsp; </span>、押尾手<span>tshiú</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣順序是<span>t</span>、<span>g</span>、<span>k</span>的聲母三音節的詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>三音節</span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>零聲母</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>(</span></span><span>開頭是韻母的<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[aeuio][^ ]+$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5Baeuio%5D%5B%5E+%5D%2B%24"><span>(609)^[aeuio][^ ]+$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>零聲母</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>(</span></span><span>開頭排除聲母<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^[^tshkpgnm][^ ]+$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=+%5E%5B%5Etshkpgnm%5D%5B%5E+%5D%2B%24"><span>(20295)^[^tshkpgnm][^ ]+$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>零聲母</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>(</span></span><span>開頭是韻母而且包括聲化韻母<span>)</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^((m|ng)[1-8]|[aeuio])[^ ]+$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28%28m%7Cng%29%5B1-8%5D%7C%5Baeuio%5D%29%5B%5E+%5D%2B%24"><span>(609)^((m|ng)[1-8]|[aeuio])[^ ]+$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>聲化韻母<span>m</span>、<span>ng</span></span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^(m|ng)[1-8]+$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%28m%7Cng%29%5B1-8%5D%2B%24"><span>(18)^(m|ng)[1-8]+$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>姆&nbsp; </span><span><span>ḿ</span></span><span><span>、 䘼<span>&nbsp;&nbsp;&nbsp; ńg</span></span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣出所有以入聲<span>h</span>韻尾做結尾的詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>[^ ]+h[48]$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5B%5E+%5D%2Bh%5B48%5D%24"><span>(1143)[^ ]+h[48]$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>阿爸<span>pah</span>、阿伯<span>peh</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣出佮「台北<span> Tâi-pak</span>」兩字仝款聲母的詞</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^t[^sh]+ p[^h]+$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5Et%5B%5Esh%5D%2B+p%5B%5Eh%5D%2B%24"><span>(129)^t[^sh]+ p[^h]+$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>帶病<span>tài-pēnn</span>、代辦<span>&nbsp;&nbsp;&nbsp; tāi-pān</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>佮台北兩字仝款聲母聲調的詞目</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><span>^t[^sh][^ ]+5 p[^h][^ ]+4$</span></span></p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5Et%5B%5Esh%5D%5B%5E+%5D%2B5+p%5B%5Eh%5D%5B%5E+%5D%2B4%24"><span>(2)^t[^sh][^ ]+5 p[^h][^ ]+4$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span></p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>牢腹<span>tiâu-pak</span></span></p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>韻母</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+		</tr>
+		<tr style="height:11px;">
+			<td style="width:141px;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>揣兩个<span>ing</span>韻母</span></p>
+			</td>
+			<td style="width:321px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>先寫兩個音節<span>^[^ ]+ [^ ]+$</span></span></p>
+
+			<p style="margin-bottom:0cm;"><span>共聲調寫出來<span>^[^ ]+<span style="color:red">[1-9]</span> [^ ]+<span style="color:red">[1-9]</span>$</span></span></p>
+
+			<p style="margin-bottom:0cm;"><span>韻母限制中央<span>^[^ ]+<span style="color:red">ing</span>[1-9] [^ ]+<span style="color:red">ing</span>[1-9]$</span></span></p>
+
+			<p style="margin-bottom:0cm;"><span>排除零聲母頭前可能無符號</span></p>
+
+			<p style="margin-bottom:0cm;"><span><span>^[^ ]<span style="color:red">*</span>ing[1-9] [^ ]<span style="color:red"> *</span>ing[1-9]$ </span></span></p>
+
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:359px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5E+%5D%2Bing%5B1-9%5D+%5B%5E+%5D%2Bing%5B1-9%5D%24"><span>(51)^[^ ]+ing[1-9] [^ ]+ing[1-9]$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span><span>有<span>51</span>筆</span></p>
+
+			<p style="margin-bottom:0cm;"><span><a href="https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&amp;tsha=%5E%5B%5E+%5D*ing%5B1-9%5D+%5B%5E+%5D+*ing%5B1-9%5D%24"><span>(42)^[^ ]*ing[1-9] [^ ] *ing[1-9]$-</span><span><span><span>用臺灣台語查詞目 -</span></span></span><span><span><span>教育部臺灣台語常用詞辭典</span></span></span></a></span><span>有<span>42</span>筆<span>(</span>閒閒、往往<span>ing-ing)</span></span></p>
+
+			<p style="margin-bottom:0cm;">&nbsp;</p>
+			</td>
+			<td style="width:204px;border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:11px;vertical-align:top;">
+			<p style="margin-bottom:0cm;"><span>明明<span>&nbsp;&nbsp;&nbsp; bîng-bîng</span></span></p>
+
+			<p style="margin-bottom:0cm;"><span>命令<span>&nbsp;&nbsp;&nbsp; bīng-līng</span></span></p>
+
+			<p style="margin-bottom:0cm;"><span>聲明<span>&nbsp;&nbsp;&nbsp; sing-bîng</span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p><p>若是想欲了解閣較濟 REGEX 的理路kah《教育部臺灣台語常用詞辭典》應用工作坊的內容會當點遮→ <a href="/posts/8234489015/" ng-click="Articles.onTitleClick($event, item.status)" ng-href="/posts/8234489015/" style="box-sizing: border-box; background-color: rgb(223, 239, 249); color: rgb(53, 160, 218); text-decoration: none;  outline: 0px; cursor: pointer;   font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: nowrap;" target="_blank">20250111十作實作—《教育部臺灣台語常用詞辭典》應用工作坊（台中場）</a></p>

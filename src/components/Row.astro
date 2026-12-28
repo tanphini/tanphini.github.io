@@ -1,0 +1,8 @@
+---
+import { words } from '../words.js';
+const { p, cat = true, lead = false } = Astro.props;
+---
+<a class:list={['row', `c-${p.category}`, lead && 'row-lead', !p.thumb && 'row-plain']} href={p.url}>
+  {p.thumb && <div class="row-pic"><img src={p.thumb} alt="" loading="lazy" /></div>}
+  <div class="row-txt"><h3 set:html={words(p.title)} /><p class="row-meta"><time>{cat ? p.date.replaceAll("-", ".") : p.when.show}</time>{cat && <span>{p.categoryLabel}</span>}</p>{lead && p.excerpt && <p class="row-ex">{p.excerpt}…</p>}</div>
+</a>

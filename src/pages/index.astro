@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import Events from '../components/Events.astro';
+import { VIDEOS, VIDEO_TOTAL, EVENTS, today } from '../content.js';
+import { SITE, CATEGORIES, ALL, WORKS, inCat } from '../site.js';
+const count = (s) => ALL.filter((p) => inCat(p, s)).length;
+const NAV = CATEGORIES.map((c) => ({ slug: c.slug, url: `/category/${c.slug}/`, label: c.label, note: c.note, n: `${count(c.slug)} 篇` }));
+NAV.splice(6, 0, { slug: 'arts', url: '/arts/', label: '音樂與傳統藝術', note: '北管演出、曲牌、嗩吶與後場', n: VIDEO_TOTAL >= 100 ? `${Math.floor(VIDEO_TOTAL / 100) * 100} 多部` : `${VIDEO_TOTAL} 部` });
+const next = EVENTS.filter((e) => e.last >= today()).slice(0, 3);
+const latest = ALL.slice(0, 8);
+const live = [...VIDEOS.live, ...VIDEOS.backstage].filter((v) => v.home);
+const works = WORKS.slice(0, 6);
+---
+<Base description="陳品怡，高雄市國小台語教師。台語教學、學習資源、台文作品與北管演出紀錄。">
+  <section class="hero full">
+    <div class="wrap hero-in">
+      <h1>{SITE.name}<span>{SITE.roman}</span></h1>
+      <div class="hero-txt">
+        <p>國小台語教師。這裡記錄我的教學省思與成長，也整理台語知識、台文作品，還有北管與後場的影片。</p>
+        <form class="search" onsubmit="event.preventDefault()" role="search">
+          <input id="q" type="search" placeholder="搜尋文章，例如：俗諺" aria-label="搜尋文章" autocomplete="off" />
+        </form>
+        <ul id="results" class="results"></ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="index" aria-label="網站內容">{NAV.map((c) => (
+    <a class={`c-${c.slug}`} href={c.url}><b>{c.label}</b><span>{c.note}</span><small>{c.n}</small></a>
+  ))}</nav>
+
+  <section class="block">
+    <h2>近期活動</h2>
+    <Events list={next} />
+    <p class="evs-none" hidden={next.length > 0}>目前沒有開放報名的活動。</p>
+    <p><a class="more-link" href="/subscribe/">訂閱，有新文章或新活動時收到通知</a></p>
+  </section>
+
+  <section class="block">
+    <h2>最新文章</h2>
+    <div class="rows two">{latest.map((p) => <Row p={p} />)}</div>
+  </section>
+
+  <section class="block full band-dark"><div class="wrap">
+    <h2>最近的演出</h2>
+    <div class="reel">{live.map((v) => (
+      <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener"><div class="play"><img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" /></div><b>{v.title}</b><small>{v.credit}</small></a>
+    ))}</div>
+    <p><a class="more-link" href="/arts/">看全部影片與曲牌</a></p>
+  </div></section>
+
+  <section class="block works">
+    <h2>台文作品</h2>
+    <ol>{works.map((p) => { const m = p.title.match(/^(〈[^〉]+〉)(.*)$/); return <li><a href={p.url}><b>{m ? m[1] : p.title}</b><span>{m ? m[2].replace(/^-/, '') : ''}</span></a></li>; })}</ol>
+    <p><a class="more-link" href="/category/tsokphin/">看全部 {count('tsokphin')} 篇</a></p>
+  </section>
+  <script is:inline>
+    let idx = null;
+    const q = document.getElementById('q'), out = document.getElementById('results');
+    q.addEventListener('input', async () => {
+      if (!idx) idx = await (await fetch('/search.json')).json();
+      const s = q.value.trim(); out.innerHTML = '';
+      if (!s) return;
+      idx.filter(p => (p.title + p.text).includes(s)).slice(0, 20).forEach(p => {
+        const li = document.createElement('li'); const a = document.createElement('a');
+        a.href = p.url; a.textContent = p.title; li.append(a); out.append(li);
+      });
+      if (!out.children.length) out.innerHTML = '<li>找不到相關文章</li>';
+    });
+  </script>
+</Base>

@@ -1,0 +1,276 @@
+# 後台（Pages CMS）設定。欄位名稱與網站程式 src/content.js 對應，改名要兩邊一起改
+media:
+  - name: uploads
+    label: 新照片
+    input: public/uploads
+    output: /uploads
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: random
+    maxsize: 15MB
+  - name: images
+    label: 舊照片
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, gif]
+settings:
+  content:
+    merge: true
+  config: false
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    icon: News01
+    subfolders: false
+    filename: '{year}{month}{day}-{hour}{minute}{second}.html'
+    create:
+      label: 新增文章
+    operations:
+      rename: false
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 標題
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: 分類
+        type: select
+        required: true
+        options:
+          values:
+            - { value: teach, label: 教學現場 }
+            - { value: taigi, label: 台語知識 }
+            - { value: notes, label: 教甄與師培筆記 }
+            - { value: tools, label: 好用資源 }
+            - { value: events, label: 活動與講座 }
+            - { value: tsokphin, label: 台文作品 }
+            - { value: life, label: 生活隨筆 }
+            - { value: arts, label: 音樂與傳統藝術 }
+      - name: topic
+        label: 主題
+        type: select
+        description: 只有「台語知識」和「教甄與師培筆記」要選，其他分類留空
+        options:
+          values: [發音與聲調, 用法與語法, 用字與羅馬字, 有趣的說法, 方言與田野調查, 筆試重點, 經驗與複試, 師培、認證與比賽]
+      - name: also
+        label: 也放在哪個分類
+        type: select
+        description: 可以不選。例如教學省思寫成台文，分類選「台文作品」，這裡再選「教學現場」
+        options:
+          multiple: true
+          values:
+            - { value: teach, label: 教學現場 }
+            - { value: taigi, label: 台語知識 }
+            - { value: tools, label: 好用資源 }
+            - { value: events, label: 活動與講座 }
+            - { value: tsokphin, label: 台文作品 }
+      - name: draft
+        label: 先不顯示在網站上
+        type: boolean
+        default: false
+        description: 還沒寫好時勾起來，寫好再取消
+      - name: body
+        label: 內文
+        type: rich-text
+        options:
+          format: html
+          media: uploads
+          html:
+            keep: [div]
+            embeds:
+              providers: [youtube]
+              autoLoad: false
+      - name: cover
+        label: 列表縮圖
+        type: image
+        description: 可以不選，會自動用內文第一張新照片
+      - name: arts
+        label: 也放進「音樂與傳統藝術」的相關文章
+        type: boolean
+        default: false
+      - name: pubDate
+        label: 刊物出刊年月
+        type: string
+        description: 台文作品才要填，例如：2026年3月
+        pattern:
+          regex: '^\d{4}年(\d{1,2}月)?$'
+          message: 請寫成「2026年3月」或「2026年」
+      - name: tags
+        label: 標籤
+        type: string
+        list: true
+  - name: events
+    label: 近期活動
+    type: file
+    path: content/events.json
+    fields:
+      - name: items
+        label: 活動（日期過了會自動移到「辦過的活動」，不用刪）
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{fields.date} {fields.title}' }
+        fields:
+          - { name: title, label: 活動名稱, type: string, required: true }
+          - { name: date, label: 日期, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: end, label: 最後一天, type: date, description: 只辦一天就不用填, options: { format: yyyy-MM-dd } }
+          - { name: time, label: 時間, type: string, description: 例如：14:00–16:00 }
+          - { name: place, label: 地點, type: string }
+          - { name: audience, label: 對象, type: string, description: 例如：國小台語教師、一般民眾 }
+          - { name: signup, label: 報名網址, type: string, description: 要以 https:// 開頭，不用報名就留空 }
+          - { name: note, label: 補充說明, type: string }
+          - { name: post, label: 活動紀錄文章, type: string, description: 辦完寫了文章再填，貼上文章網址 }
+          - { name: draft, label: 先不顯示在網站上, type: boolean, default: false }
+  - name: music
+    label: 音樂頁影片
+    type: group
+    items:
+      - name: live
+        label: 北管演出
+        type: file
+        path: content/videos/live.json
+        fields:
+          - name: items
+            label: 影片（拖拉可調整順序，越上面越前面）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: title, label: 標題, type: string, required: true }
+              - { name: url, label: YouTube 網址, type: string, required: true }
+              - { name: credit, label: 說明, type: string, description: 例如：擔任：鼓 }
+              - { name: home, label: 也放在首頁「最近的演出」, type: boolean, default: false }
+      - name: qupai
+        label: 北管曲牌
+        type: file
+        path: content/videos/qupai.json
+        fields:
+          - name: items
+            label: 曲目（曲名一樣的會自動歸在一起）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.tune} {fields.key}' }
+            fields:
+              - { name: tune, label: 曲名, type: string, required: true }
+              - name: key
+                label: 管門
+                type: select
+                required: true
+                default: 正管
+                options:
+                  values: [正管, 工管, 士管, 乂管, 合管, 凡管, 乙管, E調, 七管指法, 無口白, 看影片]
+              - { name: url, label: YouTube 網址, type: string, required: true }
+              - { name: title, label: 影片全名, type: string, description: 可以不填 }
+      - name: opening
+        label: 開場樂、過場樂與其他
+        type: file
+        path: content/videos/opening.json
+        fields:
+          - name: items
+            label: 曲目（曲名一樣的會自動歸在一起）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.tune} {fields.key}' }
+            fields:
+              - { name: tune, label: 曲名, type: string, required: true }
+              - name: key
+                label: 管門
+                type: select
+                required: true
+                default: 正管
+                options:
+                  values: [正管, 工管, 士管, 乂管, 合管, 凡管, 乙管, E調, 七管指法, 無口白, 看影片]
+              - { name: url, label: YouTube 網址, type: string, required: true }
+              - { name: title, label: 影片全名, type: string, description: 可以不填 }
+      - name: suona
+        label: 嗩吶練習
+        type: file
+        path: content/videos/suona.json
+        fields:
+          - name: items
+            label: 曲目（曲名一樣的會自動歸在一起）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.tune} {fields.key}' }
+            fields:
+              - { name: tune, label: 曲名, type: string, required: true }
+              - name: key
+                label: 管門
+                type: select
+                required: true
+                default: 正管
+                options:
+                  values: [正管, 工管, 士管, 乂管, 合管, 凡管, 乙管, E調, 七管指法, 無口白, 看影片]
+              - { name: url, label: YouTube 網址, type: string, required: true }
+              - { name: title, label: 影片全名, type: string, description: 可以不填 }
+      - name: backstage
+        label: 後場影片
+        type: file
+        path: content/videos/backstage.json
+        fields:
+          - name: items
+            label: 影片（拖拉可調整順序，越上面越前面）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: title, label: 標題, type: string, required: true }
+              - { name: url, label: YouTube 網址, type: string, required: true }
+              - { name: credit, label: 說明, type: string, description: 例如：擔任：鼓 }
+              - { name: home, label: 也放在首頁「最近的演出」, type: boolean, default: false }
+      - name: stage
+        label: 後場演出經歷
+        type: file
+        path: content/videos/stage.json
+        fields:
+          - name: items
+            label: 經歷（越上面越前面）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.when} {fields.what}' }
+            fields:
+              - { name: when, label: 年月, type: string, required: true, description: 例如：2026.12 }
+              - { name: what, label: 演出內容, type: string, required: true }
+              - { name: link, label: 連到哪一頁, type: string, description: 可以不填 }
+      - name: brass
+        label: 小號與管樂
+        type: file
+        path: content/videos/brass.json
+        fields:
+          - name: items
+            label: 影片（拖拉可調整順序，越上面越前面）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: title, label: 標題, type: string, required: true }
+              - { name: url, label: YouTube 網址, type: string, required: true }
+              - { name: credit, label: 說明, type: string, description: 例如：擔任：鼓 }
+      - name: made
+        label: 自製影片
+        type: file
+        path: content/videos/made.json
+        fields:
+          - name: items
+            label: 影片（拖拉可調整順序，越上面越前面）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: title, label: 標題, type: string, required: true }
+              - { name: url, label: YouTube 網址, type: string, required: true }
+              - { name: credit, label: 說明, type: string, description: 例如：擔任：鼓 }

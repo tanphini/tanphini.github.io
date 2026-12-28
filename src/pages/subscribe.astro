@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { MAIL_FORM } from '../site.js';
+---
+<Base title="訂閱文章與活動" description="用電子信箱訂閱，有新文章或新活動就會收到通知信。">
+  <header class="page-top"><h1>訂閱文章與活動</h1><p>留下電子信箱，有新文章，或有開放報名的講座時，會自動收到通知信，不用一直回來看。隨時可以取消。</p></header>
+  {MAIL_FORM ? (
+    <form class="lock" action={MAIL_FORM} method="post" target="_blank"><input type="email" name="email" required placeholder="您的電子信箱" aria-label="電子信箱" autocomplete="email" /><button class="btn" type="submit">訂閱</button></form>
+  ) : <p class="note">信箱訂閱功能準備中。</p>}
+  <section class="ways"><h2>用閱讀器訂閱</h2><p>習慣用 Feedly 這類閱讀器的人，可以把這個網址加進去：<br /><b>{new URL('/rss.xml', Astro.site).href}</b></p></section>
+</Base>

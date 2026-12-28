@@ -1,0 +1,71 @@
+---
+import { existsSync } from 'node:fs';
+import { SITE, CATEGORIES } from '../site.js';
+const locked = existsSync('public/private.json'); // 設好密碼、放進 private.json 後，頁尾才出現密碼文章
+const { title, description = SITE.tagline, noindex = false, image = '/og.png' } = Astro.props;
+const here = (u) => (Astro.url.pathname.replace(/\/?$/, '/') === u ? 'page' : undefined);
+const abs = (u) => new URL(u, Astro.site).href;
+const full = title ? `${title}｜${SITE.title}` : `${SITE.name}｜${SITE.title}`;
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+  {!noindex && <link rel="canonical" href={abs(Astro.url.pathname)} />}
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={abs(Astro.url.pathname)} />
+  <meta property="og:image" content={abs(image)} />
+  <meta property="og:site_name" content={SITE.title} />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans:wght@400;600&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">{SITE.title}</a>
+      <nav aria-label="主選單">
+        {CATEGORIES.slice(0, 6).map((c) => <a href={`/category/${c.slug}/`} aria-current={here(`/category/${c.slug}/`)}>{c.label}</a>)}
+        <a href="/arts/" aria-current={here('/arts/')}>音樂與傳統藝術</a>
+        <a href="/about/" aria-current={here('/about/')}>關於我</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap"><slot /></main>
+  <footer class="foot"><div class="wrap">
+    <div class="foot-id"><b>{SITE.name}</b><span>{SITE.roman}</span><p>高雄市四維國小台語教師</p></div>
+    <nav aria-label="頁尾選單">
+      {CATEGORIES.map((c) => <a href={`/category/${c.slug}/`}>{c.label}</a>)}
+      <a href="/arts/">音樂與傳統藝術</a><a href="/about/">關於我</a>
+    </nav>
+    <nav aria-label="其他連結">
+      <a href="https://www.youtube.com/@pakkuan" target="_blank" rel="noopener">YouTube「北管那麼多」</a>
+      <a href="/contact/">聯絡合作</a><a href="/subscribe/">訂閱文章與活動</a>{locked && <a href="/private/">密碼文章</a>}
+    </nav>
+    <p class="foot-c">© {new Date().getFullYear()} {SITE.name}。文章自痞客邦「{SITE.title}」搬來，引用或轉載請先徵得同意。</p>
+  </div></footer>
+  <script is:inline>
+    // 日期過了的活動：從近期活動移到辦過的活動（網站沒有重新產生時也會自己換）
+    (() => {
+      const t = new Date(Date.now() + 288e5).toISOString().slice(0, 10);
+      document.querySelectorAll('.evs-next').forEach((u) => {
+        const past = document.querySelector('.evs-past');
+        u.querySelectorAll('[data-last]').forEach((e) => { if (e.dataset.last < t) { if (past) { past.prepend(e); past.closest('section').hidden = false; } else e.remove(); } });
+        if (!u.children.length) { u.hidden = true; const n = u.parentElement.querySelector('.evs-none'); if (n) n.hidden = false; }
+      });
+    })();
+  </script>
+  <script is:inline>document.querySelector('.top [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });</script>
+</body>
+</html>

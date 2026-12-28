@@ -1,0 +1,469 @@
+{
+ "teach": [
+  {
+   "src": "/images/reel-ka-taigi-2.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "小白板教學活動",
+   "url": "/posts/8230480059/"
+  },
+  {
+   "src": "/images/reel-ka-taigi-5.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "台語繪本《動物園》教學",
+   "url": "/posts/8224183822/"
+  },
+  {
+   "src": "/images/fb-20240608.jpg",
+   "w": 657,
+   "h": 242,
+   "cap": "學期末的口語闖關",
+   "url": "/posts/n20240608/"
+  },
+  {
+   "src": "/images/reel-ka-taigi-6.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "摺紙聖誕樹仔",
+   "url": "/posts/8224697140/"
+  },
+  {
+   "src": "/images/reel-oh-taigi-3.jpg",
+   "w": 420,
+   "h": 560,
+   "cap": "「你想欲耍啥物？」",
+   "url": "/posts/8230480059/"
+  },
+  {
+   "src": "/images/reel-ka-taigi-4.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "小白板與節日圖卡",
+   "url": "/posts/8230480059/"
+  },
+  {
+   "src": "/images/reel-oh-taigi-5.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "聖誕樹仔台語卡片",
+   "url": "/posts/8224697140/"
+  },
+  {
+   "src": "/images/reel-d-liamkua.jpg",
+   "w": 569,
+   "h": 560,
+   "cap": "月琴唸歌教學",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-demo18.jpg",
+   "w": 781,
+   "h": 560,
+   "cap": "本土語教學演示，2018",
+   "url": null
+  }
+ ],
+ "taigi": [
+  {
+   "src": "/images/reel-oh-taigi-1.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "臺南台語月 台語遊樂園",
+   "url": "/posts/859459149412539904/"
+  },
+  {
+   "src": "/images/reel-x-puppets.jpg",
+   "w": 1218,
+   "h": 640,
+   "cap": "圖書館布袋戲體驗",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-mother21.jpg",
+   "w": 997,
+   "h": 560,
+   "cap": "世界母語日宣導，2021",
+   "url": null
+  },
+  {
+   "src": "/images/reel-oh-taigi-4.jpg",
+   "w": 624,
+   "h": 560,
+   "cap": "圖書館親子場",
+   "url": "/posts/970573038497143190/"
+  },
+  {
+   "src": "/images/reel-oh-taigi-6.jpg",
+   "w": 746,
+   "h": 560,
+   "cap": "歌仔戲入校",
+   "url": "/posts/859466637318920406/"
+  }
+ ],
+ "notes": [
+  {
+   "src": "/images/reel-d-contest23.jpg",
+   "w": 534,
+   "h": 560,
+   "cap": "112 年全國語文競賽",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-paper18.jpg",
+   "w": 779,
+   "h": 560,
+   "cap": "本土語言教案競賽特優發表，2018",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-demo18.jpg",
+   "w": 781,
+   "h": 560,
+   "cap": "本土語教學演示，2018",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-contest17.jpg",
+   "w": 756,
+   "h": 560,
+   "cap": "106 年全國語文競賽",
+   "url": null
+  }
+ ],
+ "events": [
+  {
+   "src": "/images/reel-x-sea.jpg",
+   "w": 1040,
+   "h": 640,
+   "cap": "「咱的海，咱的話」講座",
+   "url": "/posts/n20261216/"
+  },
+  {
+   "src": "/images/reel-x-group.jpg",
+   "w": 1199,
+   "h": 640,
+   "cap": "圖書館布袋戲場講座",
+   "url": "/posts/970574818886916569/"
+  },
+  {
+   "src": "/images/fb-20260312-a.jpg",
+   "w": 784,
+   "h": 555,
+   "cap": "紐西蘭臺灣日，2026",
+   "url": "/posts/n20260312/"
+  },
+  {
+   "src": "/images/fb-20260523-b.jpg",
+   "w": 784,
+   "h": 555,
+   "cap": "布袋戲傳習學院，2026",
+   "url": "/posts/n20260523/"
+  },
+  {
+   "src": "/images/fb-20241123.jpg",
+   "w": 960,
+   "h": 658,
+   "cap": "全國語文競賽在花蓮，2024",
+   "url": "/posts/n20241123/"
+  },
+  {
+   "src": "/images/reel-x-drumclass.jpg",
+   "w": 960,
+   "h": 640,
+   "cap": "圖書館講座教打鼓",
+   "url": "/posts/970574818886916569/"
+  },
+  {
+   "src": "/images/post-20250628-hisin.jpg",
+   "w": 1477,
+   "h": 1108,
+   "cap": "扮仙前場，喜神初體驗，2025",
+   "url": "/posts/n20250628/"
+  },
+  {
+   "src": "/images/post-20250706-stage.jpg",
+   "w": 1477,
+   "h": 1108,
+   "cap": "漢陽北管後場伴奏研習營，2025",
+   "url": "/posts/n20250706/"
+  },
+  {
+   "src": "/images/reel-ka-taigi-1.jpg",
+   "w": 1078,
+   "h": 560,
+   "cap": "圖書館台語意識培力講座",
+   "url": "/posts/970573038497143190/"
+  },
+  {
+   "src": "/images/reel-kilok-2.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "行動歌仔入校",
+   "url": "/posts/859466637318920406/"
+  },
+  {
+   "src": "/images/reel-kilok-3.jpg",
+   "w": 746,
+   "h": 560,
+   "cap": "布袋戲入校",
+   "url": "/posts/8234695091/"
+  },
+  {
+   "src": "/images/reel-kilok-4.jpg",
+   "w": 1100,
+   "h": 560,
+   "cap": "圖書館系列講座",
+   "url": "/posts/970573038497143190/"
+  },
+  {
+   "src": "/images/reel-kilok-5.jpg",
+   "w": 746,
+   "h": 560,
+   "cap": "南管入校",
+   "url": "/posts/859458119803180497/"
+  },
+  {
+   "src": "/images/reel-kilok-6.jpg",
+   "w": 995,
+   "h": 560,
+   "cap": "本土語教師共備社群",
+   "url": "/posts/8234695103/"
+  },
+  {
+   "src": "/images/reel-kilok-7.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "臺南台語月",
+   "url": "/posts/859459149412539904/"
+  },
+  {
+   "src": "/images/reel-kilok-8.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "台語意識培力講座",
+   "url": "/posts/8234488340/"
+  },
+  {
+   "src": "/images/reel-kilok-9.jpg",
+   "w": 747,
+   "h": 560,
+   "cap": "歌仔戲後場",
+   "url": "/posts/859466637318920406/"
+  },
+  {
+   "src": "/images/reel-x-puppets.jpg",
+   "w": 1218,
+   "h": 640,
+   "cap": "圖書館布袋戲體驗",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-mother21.jpg",
+   "w": 997,
+   "h": 560,
+   "cap": "世界母語日宣導，2021",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-contest23.jpg",
+   "w": 534,
+   "h": 560,
+   "cap": "112 年全國語文競賽",
+   "url": null
+  }
+ ],
+ "tsokphin": [
+  {
+   "src": "/images/reel-tsokphin-1.jpg",
+   "w": 441,
+   "h": 560,
+   "cap": "《台文戰線》81期",
+   "url": "/posts/859462587332533883/"
+  },
+  {
+   "src": "/images/reel-tsokphin-2.jpg",
+   "w": 420,
+   "h": 560,
+   "cap": "《台江台語文學》57期",
+   "url": "/posts/914184808378243650/"
+  },
+  {
+   "src": "/images/reel-tsokphin-3.jpg",
+   "w": 420,
+   "h": 560,
+   "cap": "《台江台語文學》54期",
+   "url": "/posts/8234695055/"
+  },
+  {
+   "src": "/images/reel-tsokphin-4.jpg",
+   "w": 534,
+   "h": 560,
+   "cap": "2023 苗栗夢花文學獎",
+   "url": "/posts/8233852166/"
+  },
+  {
+   "src": "/images/reel-tsokphin-5.jpg",
+   "w": 420,
+   "h": 560,
+   "cap": "《台文戰線》77期",
+   "url": "/posts/8234488280/"
+  },
+  {
+   "src": "/images/reel-tsokphin-6.jpg",
+   "w": 420,
+   "h": 560,
+   "cap": "《台文戰線》76期",
+   "url": "/posts/8234372696/"
+  },
+  {
+   "src": "/images/reel-tsokphin-7.jpg",
+   "w": 729,
+   "h": 560,
+   "cap": "〈熒火猶咧閃爍〉內頁",
+   "url": "/posts/859462587332533883/"
+  }
+ ],
+ "arts": [
+  {
+   "src": "/images/reel-x-wannian.jpg",
+   "w": 983,
+   "h": 640,
+   "cap": "左營萬年季擔任主吹，2026",
+   "url": "https://www.youtube.com/watch?v=7W4UbIqK5Ig"
+  },
+  {
+   "src": "/images/reel-x-drumclass.jpg",
+   "w": 960,
+   "h": 640,
+   "cap": "圖書館講座教打鼓",
+   "url": "/posts/970574818886916569/"
+  },
+  {
+   "src": "/images/fb-20260312-a.jpg",
+   "w": 784,
+   "h": 555,
+   "cap": "紐西蘭臺灣日，2026",
+   "url": "/posts/n20260312/"
+  },
+  {
+   "src": "/images/fb-20260523-b.jpg",
+   "w": 784,
+   "h": 555,
+   "cap": "布袋戲傳習學院，2026",
+   "url": "/posts/n20260523/"
+  },
+  {
+   "src": "/images/reel-d-suona.jpg",
+   "w": 844,
+   "h": 560,
+   "cap": "嗩吶演奏",
+   "url": null
+  },
+  {
+   "src": "/images/post-20250628-hisin.jpg",
+   "w": 1477,
+   "h": 1108,
+   "cap": "扮仙前場，喜神初體驗，2025",
+   "url": "/posts/n20250628/"
+  },
+  {
+   "src": "/images/post-20250706-stage.jpg",
+   "w": 1477,
+   "h": 1108,
+   "cap": "漢陽北管後場伴奏研習營，2025",
+   "url": "/posts/n20250706/"
+  },
+  {
+   "src": "/images/reel-x-sanfong.jpg",
+   "w": 960,
+   "h": 640,
+   "cap": "三鳳宮「南北交」演出，2026",
+   "url": "/posts/n20261206/"
+  },
+  {
+   "src": "/images/reel-x-trio.jpg",
+   "w": 969,
+   "h": 640,
+   "cap": "布袋戲後場體驗「鬧熱閣好耍！」",
+   "url": "/posts/970574818886916569/"
+  },
+  {
+   "src": "/images/reel-d-tikhing.jpg",
+   "w": 811,
+   "h": 560,
+   "cap": "高雄德興軒北管排場",
+   "url": null
+  },
+  {
+   "src": "/images/reel-x-academy.jpg",
+   "w": 948,
+   "h": 640,
+   "cap": "布袋戲傳習學院成果發表",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-award23.jpg",
+   "w": 997,
+   "h": 560,
+   "cap": "台灣原創流行音樂比賽，2023",
+   "url": null
+  },
+  {
+   "src": "/images/reel-x-wannian2.jpg",
+   "w": 1621,
+   "h": 640,
+   "cap": "左營萬年季，2026",
+   "url": null
+  },
+  {
+   "src": "/images/reel-arts-2.jpg",
+   "w": 644,
+   "h": 560,
+   "cap": "排場打鼓",
+   "url": "#live"
+  },
+  {
+   "src": "/images/reel-arts-3.jpg",
+   "w": 996,
+   "h": 560,
+   "cap": "三鳳宮傀儡戲，2026",
+   "url": "https://www.youtube.com/watch?v=qR-m6Dnrl8w"
+  },
+  {
+   "src": "/images/reel-arts-4.jpg",
+   "w": 746,
+   "h": 560,
+   "cap": "布袋戲入校，2024",
+   "url": "/posts/8234695091/"
+  },
+  {
+   "src": "/images/reel-arts-7.jpg",
+   "w": 505,
+   "h": 560,
+   "cap": "大甲鎮瀾宮哨角隊，2023",
+   "url": "#siokak"
+  },
+  {
+   "src": "/images/reel-arts-8.jpg",
+   "w": 995,
+   "h": 560,
+   "cap": "南管入校，2025",
+   "url": "/posts/859458119803180497/"
+  },
+  {
+   "src": "/images/reel-d-paitiunn.jpg",
+   "w": 772,
+   "h": 560,
+   "cap": "北管排場",
+   "url": null
+  },
+  {
+   "src": "/images/reel-d-guehkhim17.jpg",
+   "w": 570,
+   "h": 560,
+   "cap": "台文戰線文學獎頒獎典禮唸歌，2017",
+   "url": null
+  }
+ ]
+}

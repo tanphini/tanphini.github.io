@@ -1,0 +1,9 @@
+---
+const { rows, list } = Astro.props;
+const q = list ? `&list=${list}` : '';
+---
+<ul class="tunes">
+  {rows.map((t) => (
+    <li><b>{t.name}</b><span>{t.items.map((v) => <a href={`https://www.youtube.com/watch?v=${v.id}${q}`} target="_blank" rel="noopener" title={v.title}>{v.key}</a>)}</span></li>
+  ))}
+</ul>
