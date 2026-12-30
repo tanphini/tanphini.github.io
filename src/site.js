@@ -90,6 +90,8 @@ export const day = (d) => d.replaceAll('-', '.');
 
 // 訂閱：follow.it 開通後把表單網址填進 MAIL_FORM，訂閱欄位就會出現
 export const MAIL_FORM = '';
+// 試用中的表單（只用在 /subscribe/trial/，網站上沒有連結）。決定開放時，把這個網址搬到 MAIL_FORM
+export const TRIAL_FORM = 'https://api.follow.it/subscription-form/j1.eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiazEifQ..sVwCYTCSD6l-bORW.wIZOJAOEtkp4nXHujlEwbPD_bcU72HmunDciTR8vS_rZAY5HgexmbbPNjJOJXGLtaH_5jU4gceoNwYjh.BS9OvCAZGUJ0xDKfEPr7yQ/8';
 // 聯絡表單：寄信服務開通後把代碼填進 CONTACT_KEY，表單就會真的寄出（代碼不會透露信箱）
 export const CONTACT_KEY = '';
 
