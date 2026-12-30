@@ -348,3 +348,15 @@ main{padding-bottom:4rem;min-height:60vh}
 .gform{display:block;width:100%;max-width:820px;height:1300px;margin:0 auto;border:0;background:#fff;border-radius:4px}
 .gform-alt{max-width:820px;margin:.8rem auto 0}
 @media (max-width:600px){.gform{height:1420px}}
+/* 頁尾：電腦三排、手機左右兩欄對稱 */
+.foot .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,2.3fr) auto;gap:1.2rem 3rem;align-items:start}
+.foot nav:first-of-type{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.35rem 1.5rem}
+@media (max-width:900px){
+  .foot{padding:1.5rem 0 1.1rem}
+  .foot .wrap{grid-template-columns:1fr 1fr;gap:.1rem 1.4rem}
+  .foot-id{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .7rem;margin-bottom:.6rem}
+  .foot-id p{margin:0}.foot-id span{margin:0}
+  .foot nav,.foot nav:first-of-type{display:contents}
+  .foot nav a{padding:.28rem 0}
+  .foot-c{margin-top:.8rem}
+}
