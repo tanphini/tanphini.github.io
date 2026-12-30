@@ -92,7 +92,7 @@ export const day = (d) => d.replaceAll('-', '.');
 export const MAIL_FORM = 'https://api.follow.it/subscription-form/j1.eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiazEifQ..sVwCYTCSD6l-bORW.wIZOJAOEtkp4nXHujlEwbPD_bcU72HmunDciTR8vS_rZAY5HgexmbbPNjJOJXGLtaH_5jU4gceoNwYjh.BS9OvCAZGUJ0xDKfEPr7yQ/8';
 // 試用頁 /subscribe/trial/ 用同一個表單
 export const TRIAL_FORM = MAIL_FORM;
-// 聯絡表單：寄信服務開通後把代碼填進 CONTACT_KEY，表單就會真的寄出（代碼不會透露信箱）
-export const CONTACT_KEY = '';
+// 聯絡表單：Google 表單的作答網址（留言存在她的 Google 帳號）
+export const CONTACT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfcvyjTYgGl92Y-fLVbCbFV_G8ceGS0Al9SVXTvKLycK9QBmw/viewform';
 
 export const WORKS = ALL.filter((p) => p.category === 'tsokphin').sort((a, b) => b.when.sort.localeCompare(a.when.sort));
