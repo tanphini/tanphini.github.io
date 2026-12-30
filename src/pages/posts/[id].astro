@@ -1,5 +1,6 @@
 ---
 import { words } from '../../words.js';
+import Subscribe from '../../components/Subscribe.astro';
 import Base from '../../layouts/Base.astro';
 import Row from '../../components/Row.astro';
 import { ALL, inCat, pretty } from '../../site.js';
@@ -25,6 +26,7 @@ const near = same.filter((x) => x.id !== p.id).slice(Math.max(0, i - 1), Math.ma
     <div class="content" set:html={pretty(p.html, p.title, p)} />
     {p.id === '8232413388' && <p class="small"><a href="/teaching-demo/">當年準備複試的試教影片</a></p>}
   </article>
+  <Subscribe title="想繼續看到新文章？" text="留下電子信箱，有新文章或講座時會寄信通知您。" />
   <section class="comments">
     <h2>留言</h2>
     {p.comments.length > 0 && <p class="small">以下是原本痞客邦的留言（{p.comments.length} 則）</p>}

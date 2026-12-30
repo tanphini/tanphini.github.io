@@ -1,10 +1,11 @@
 ---
+import Subscribe from '../../components/Subscribe.astro';
 import Base from '../../layouts/Base.astro';
 import Reel from '../../components/Reel.astro';
 import Row from '../../components/Row.astro';
 import Events from '../../components/Events.astro';
 import { EVENTS, today } from '../../content.js';
-import { CATEGORIES, ALL, WORKS, inCat } from '../../site.js';
+import { CATEGORIES, ALL, WORKS, inCat, MAIL_FORM } from '../../site.js';
 export function getStaticPaths() { return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
 const { c } = Astro.props;
 const list = c.slug === 'tsokphin' ? WORKS : ALL.filter((p) => inCat(p, c.slug));
@@ -21,8 +22,9 @@ const next = EVENTS.filter((e) => e.last >= today()), past = EVENTS.filter((e) =
   {isEv && <section class="ev-block"><h2 class="section-title">近期活動</h2>
     <Events list={next} />
     <p class="evs-none" hidden={next.length > 0}>目前沒有開放報名的活動。</p>
-    <p><a class="more-link" href="/subscribe/">訂閱，有新活動時收到通知</a></p>
+    {!MAIL_FORM && <p><a class="more-link" href="/subscribe/">訂閱，有新活動時收到通知</a></p>}
   </section>}
+  {isEv && <Subscribe title="有新講座時，寄信通知您" text="開放報名的講座會放在信裡，新文章也會一起通知。" />}
   {isEv && <section class="ev-block" hidden={!past.length}><h2 class="section-title">辦過的活動</h2><Events list={past} past /></section>}
   {isEv && <h2 class="section-title ev-block">活動紀錄</h2>}
   <Reel k={c.slug} />

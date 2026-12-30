@@ -1,0 +1,16 @@
+---
+// 訂閱框。MAIL_FORM 沒填時不出現（SUB_DEMO=1 建置可預覽樣子）
+import { MAIL_FORM } from '../site.js';
+const { title = '有新文章或講座時，寄信通知您', text = '留下電子信箱就好，不用註冊。', h = 'h2' } = Astro.props;
+const demo = !!process.env.SUB_DEMO, H = h;
+---
+{(MAIL_FORM || demo) && (
+  <section class="subbox">
+    <div><H>{title}</H><p>{text}</p></div>
+    <form action={MAIL_FORM || '#'} method="post" target="_blank">
+      <label><span>電子信箱</span><input type="email" name="email" required placeholder="例：name@gmail.com" autocomplete="email" inputmode="email" /></label>
+      <button class="btn" type="submit">訂閱</button>
+      <small>免費，隨時可以取消。通知信由 follow.it 代為寄送。</small>
+    </form>
+  </section>
+)}
