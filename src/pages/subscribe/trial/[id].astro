@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import tests from '../../../data/feedtest.json';
+export function getStaticPaths() { return tests.map((t) => ({ params: { id: t.id }, props: { t } })); }
+const { t } = Astro.props;
+---
+<Base title={t.title} noindex>
+  <header class="page-top"><h1>{t.title}</h1><p>{t.text}</p></header>
+  <p><a class="more-link" href="/">回首頁</a></p>
+</Base>
