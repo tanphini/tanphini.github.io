@@ -1,6 +1,9 @@
 ---
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { SITE, CATEGORIES } from '../site.js';
+// 樣式檔一改，網址就跟著變，瀏覽器不會再用到舊的
+const css = '/style.css?v=' + createHash('md5').update(readFileSync('public/style.css')).digest('hex').slice(0, 8);
 const locked = existsSync('public/private.json'); // 設好密碼、放進 private.json 後，頁尾才出現密碼文章
 const { title, description = SITE.tagline, noindex = false, image = '/og.png' } = Astro.props;
 const here = (u) => (Astro.url.pathname.replace(/\/?$/, '/') === u ? 'page' : undefined);
@@ -30,7 +33,7 @@ const full = title ? `${title}｜${SITE.title}` : `${SITE.name}｜${SITE.title}`
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans:wght@400;600&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href={css} />
 </head>
 <body>
   <header class="top">
