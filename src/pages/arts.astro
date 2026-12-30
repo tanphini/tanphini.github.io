@@ -31,26 +31,9 @@ const related = ALL.filter((p) => p.arts);
   </header>
 
   <Reel k="arts" />
-  <nav class="jump"><a href="#live">北管演出</a><a href="#qupai">北管曲牌</a><a href="#suona">嗩吶練習</a><a href="#auteunn">後場</a>{related.length > 0 && <a href="#posts">相關文章</a>}{OTHER.map((g) => <a href={`#${g.key}`}>{g.label}</a>)}<a href="#siokak">哨角隊</a></nav>
+  <nav class="jump"><a href="#live">北管演出</a><a href="#auteunn">後場</a>{related.length > 0 && <a href="#posts">相關文章</a>}<a href="#qupai">北管曲牌</a><a href="#suona">嗩吶練習</a>{OTHER.map((g) => <a href={`#${g.key}`}>{g.label}</a>)}<a href="#siokak">哨角隊</a></nav>
 
   <VideoGroup g={LIVE} list={of('live')} />
-
-  <section id="qupai" class="vgroup">
-    <h2 class="section-title">北管曲牌<small>　{count(VIDEOS.qupai) + count(VIDEOS.opening)} 部</small></h2>
-    <p class="small">演奏：陳宥仁老師與陳品怡，通常由老師負責旋律、我負責打擊樂器；部分是參加排場時的團體演奏。可以用播放器連續聽，或點下面的管門看單支影片。</p>
-    <div class="player">
-      <iframe src={`https://www.youtube.com/embed/videoseries?list=${PLAYLIST}`} title="北管曲牌演奏公開版" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
-    <TuneList rows={VIDEOS.qupai} />
-    <h3 class="sub-title">開場樂、過場樂與其他</h3>
-    <TuneList rows={VIDEOS.opening} />
-  </section>
-
-  <section id="suona" class="vgroup">
-    <h2 class="section-title">嗩吶練習<small>　{count(suona)} 部</small></h2>
-    <p class="small">示範演奏：陳宥仁（我的北管老師），經老師同意收錄。同一首曲子依管門分開錄製，點管門就能看。<a href={`https://www.youtube.com/playlist?list=${SUONA}`} target="_blank" rel="noopener">在 YouTube 開啟播放清單</a></p>
-    <TuneList rows={suona} list={SUONA} />
-  </section>
 
   <section id="auteunn" class="vgroup">
     <h2 class="section-title">後場</h2>
@@ -73,6 +56,23 @@ const related = ALL.filter((p) => p.arts);
       <div class="rows">{related.map((p) => <Card p={p} />)}</div>
     </section>
   )}
+
+  <section id="qupai" class="vgroup">
+    <h2 class="section-title">北管曲牌<small>　{count(VIDEOS.qupai) + count(VIDEOS.opening)} 部</small></h2>
+    <p class="small">演奏：陳宥仁老師與陳品怡，通常由老師負責旋律、我負責打擊樂器；部分是參加排場時的團體演奏。可以用播放器連續聽，或點下面的管門看單支影片。</p>
+    <div class="player">
+      <iframe src={`https://www.youtube.com/embed/videoseries?list=${PLAYLIST}`} title="北管曲牌演奏公開版" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <TuneList rows={VIDEOS.qupai} />
+    <h3 class="sub-title">開場樂、過場樂與其他</h3>
+    <TuneList rows={VIDEOS.opening} />
+  </section>
+
+  <section id="suona" class="vgroup">
+    <h2 class="section-title">嗩吶練習<small>　{count(suona)} 部</small></h2>
+    <p class="small">示範演奏：陳宥仁（我的北管老師），經老師同意收錄。同一首曲子依管門分開錄製，點管門就能看。<a href={`https://www.youtube.com/playlist?list=${SUONA}`} target="_blank" rel="noopener">在 YouTube 開啟播放清單</a></p>
+    <TuneList rows={suona} list={SUONA} />
+  </section>
 
   {OTHER.map((g) => <VideoGroup g={g} list={of(g.key)} hidden={g.key === 'made' ? DEEP : []} hiddenLabel="更早以前" />)}
 

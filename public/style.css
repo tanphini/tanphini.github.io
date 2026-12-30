@@ -360,3 +360,4 @@ main{padding-bottom:4rem;min-height:60vh}
   .foot nav a{padding:.28rem 0}
   .foot-c{margin-top:.8rem}
 }
+#posts:has(+section){margin-bottom:3.4rem}
