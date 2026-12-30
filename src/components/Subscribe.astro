@@ -7,7 +7,7 @@ const demo = !!process.env.SUB_DEMO, H = h;
 {(form || demo) && (
   <section class="subbox">
     <div><H>{title}</H><p>{text}</p></div>
-    <form action={form || '#'} method="post" target="_blank">
+    <form action={form || '#'} method="post">
       <label><span>電子信箱</span><input type="email" name="email" required placeholder="例：name@gmail.com" autocomplete="email" inputmode="email" /></label>
       <button class="btn" type="submit">訂閱</button>
       <small>免費，隨時可以取消。通知信由 follow.it 代為寄送。</small>
