@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site.js';
+import { SITE, PRINTED } from '../site.js';
 const LISTS = [
  {
   "t": "經歷與學歷",
@@ -208,6 +208,10 @@ const LISTS = [
         <ul class="cv">{l.items.map(([y, x, u]) => <li><time>{y}</time><span>{u ? <a href={u} {...(u.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{x}</a> : x}</span></li>)}</ul>
       </section>
     ))}
+    <section>
+      <h2>刊物文章</h2>
+      <ul class="cv">{PRINTED.map((p) => <li><time>{p.when.show}</time><span><a href={p.href}>{p.name}</a>　{p.kind}，{p.mag}</span></li>)}</ul>
+    </section>
     <p class="links"><a href="/arts/">北管、嗩吶與小號影片</a><a href="/category/tsokphin/">台文作品</a></p>
     </div>
   </article>

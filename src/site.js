@@ -96,3 +96,8 @@ export const TRIAL_FORM = MAIL_FORM;
 export const CONTACT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfcvyjTYgGl92Y-fLVbCbFV_G8ceGS0Al9SVXTvKLycK9QBmw/viewform';
 
 export const WORKS = ALL.filter((p) => p.category === 'tsokphin').sort((a, b) => b.when.sort.localeCompare(a.when.sort));
+// 「關於我」最下面的刊物文章：自動從「台文作品」帶入。標題寫成「〈篇名〉文類-期數期《刊物》」就會出現；校刊不列
+export const PRINTED = WORKS.filter((p) => !p.title.includes('校刊')).map((p) => {
+  const t = p.title.replace(/\u00ad/g, ''), m = t.match(/^(〈.+〉)\s*([^-－–《》]*)\s*[-－–]\s*第?(\d+)期\s*《(.+?)》/);
+  return m && { href: p.url, name: m[1], kind: m[2].trim(), mag: `《${m[4]}》第 ${m[3]} 期`, when: p.when };
+}).filter(Boolean);
