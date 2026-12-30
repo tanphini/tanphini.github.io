@@ -97,7 +97,9 @@ export const CONTACT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfcvyjTYgG
 
 export const WORKS = ALL.filter((p) => p.category === 'tsokphin').sort((a, b) => b.when.sort.localeCompare(a.when.sort));
 // 「關於我」最下面的刊物文章：自動從「台文作品」帶入。標題寫成「〈篇名〉文類-期數期《刊物》」就會出現；校刊不列
+// 早期作品只留紀錄，不放連結
+const EARLY = [{ name: '〈KANO電影心得〉', kind: '', mag: '《台文通訊BONG報》第 241 期', when: { sort: '2014-04', show: '2014.04' } }];
 export const PRINTED = WORKS.filter((p) => !p.title.includes('校刊')).map((p) => {
   const t = p.title.replace(/\u00ad/g, ''), m = t.match(/^(〈.+〉)\s*([^-－–《》]*)\s*[-－–]\s*第?(\d+)期\s*《(.+?)》/);
   return m && { href: p.url, name: m[1], kind: m[2].trim(), mag: `《${m[4]}》第 ${m[3]} 期`, when: p.when };
-}).filter(Boolean);
+}).filter(Boolean).concat(EARLY).sort((a, b) => b.when.sort.localeCompare(a.when.sort));

@@ -210,7 +210,7 @@ const LISTS = [
     ))}
     <section>
       <h2>刊物文章</h2>
-      <ul class="cv">{PRINTED.map((p) => <li><time>{p.when.show}</time><span><a href={p.href}>{p.name}</a>　{p.kind}，{p.mag}</span></li>)}</ul>
+      <ul class="cv">{PRINTED.map((p) => <li><time>{p.when.show}</time><span>{p.href ? <a href={p.href}>{p.name}</a> : p.name}　{p.kind && `${p.kind}，`}{p.mag}</span></li>)}</ul>
     </section>
     <p class="links"><a href="/arts/">北管、嗩吶與小號影片</a><a href="/category/tsokphin/">台文作品</a></p>
     </div>
