@@ -190,7 +190,7 @@ const LISTS = [
 ---
 <Base title="關於我" description="陳品怡，高雄市國小台語教師。">
   <article class="about">
-    <header class="about-top"><div><h1>{SITE.name}<span>{SITE.roman}</span></h1><p class="lead">台語教學與傳統音樂並行的國小教師。</p></div></header>
+    <header class="about-top"><div><h1>{SITE.name}<span>{SITE.roman}</span></h1><p class="lead">台語教學與傳統音樂並行的國小教師。</p><p class="about-act"><a class="btn" href="/contact/">聯絡合作</a><a class="btn btn-line" href="/subscribe/">訂閱文章與活動</a></p></div></header>
     <div class="about-body">
     <p>我是高雄市的國小台語教師，一路從教學支援老師、代理教師做到考上正式教師，現在也投入高雄市本土教育整體推動政策的推廣及執行。平常帶教師研習和圖書館講座、當台語顧問，也在《台文戰線》、《台江台語文學》發表台文作品。這個網站整理了我的教學方法、台語資源和作品。</p>
     <p>音樂從吹小號開始，參加過一些樂團。後來想把布袋戲帶進台語課，開始學後場，從此走進北管。近年持續投入傳統音樂，參與布袋戲、傀儡戲和北管等傳統戲曲演出，也把這些經驗帶回台語教學。</p>
@@ -200,7 +200,7 @@ const LISTS = [
         <ul class="cv">{l.items.map(([y, x, u]) => <li><time>{y}</time><span>{u ? <a href={u} {...(u.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{x}</a> : x}</span></li>)}</ul>
       </section>
     ))}
-    <p class="links"><a href="/contact/">聯絡合作</a><a href="/arts/">北管、嗩吶與小號影片</a><a href="/category/tsokphin/">台文作品</a></p>
+    <p class="links"><a href="/arts/">北管、嗩吶與小號影片</a><a href="/category/tsokphin/">台文作品</a></p>
     </div>
   </article>
 </Base>
