@@ -184,17 +184,20 @@ main{padding-bottom:4rem;min-height:60vh}
 .two{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}.two .row:nth-child(2){border-top:1px solid var(--line)}
 @media (max-width:900px){.arts-top{grid-template-columns:minmax(0,1fr);gap:1.2rem}.two{grid-template-columns:minmax(0,1fr)}.two .row:nth-child(2){border-top:0}}
 /* 會移動的照片列 */
-.film{margin-block:.4rem 1.4rem}
-.film-view{overflow-x:auto;scrollbar-width:none;transition:opacity .25s}.film-view::-webkit-scrollbar{display:none}
-.film-track{display:flex;width:max-content}
+.film{position:relative;margin-block:.4rem 1.4rem;padding-bottom:2.2rem}
+.film-view{overflow:hidden}
+/* 一直慢慢往左跑。電腦關掉「動畫效果」也照跑（她要求的），所以留「暫停」給怕暈的人 */
+.film-track{display:flex;width:max-content;animation:film calc(var(--n)*7s) linear infinite}
+@keyframes film{to{transform:translateX(-50%)}}
 .film ul{list-style:none;display:flex;gap:.8rem;margin:0;padding:0 .8rem 0 0}
 .film a{display:block;color:var(--ink);text-decoration:none}
 .film img{display:block;height:190px;width:auto;max-width:none;border-radius:4px}
 .film li span{display:block;font-size:.92rem;padding:.4rem 0 0;color:var(--muted)}.film a:hover span{text-decoration:underline}
-.film-ctl{display:flex;gap:.5rem;align-items:center;justify-content:flex-end;max-width:1120px;margin:.5rem auto 0;padding-inline:1.4rem}.film-ctl[hidden]{display:none}
-.film-ctl button{font:inherit;font-size:.92rem;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center}
-.film-ctl [data-go]{border:1px solid currentColor;border-radius:50%}.film-ctl [data-go]:hover{background:var(--accent);color:var(--bg)}
-.film-ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.film-view:hover .film-track,.film-view:focus-within .film-track,.film-stop:checked~.film-view .film-track{animation-play-state:paused}
+.film-stop{position:absolute;opacity:0;pointer-events:none}
+.film label{position:absolute;right:max(1.4rem,calc(50vw - 560px));bottom:0;cursor:pointer;font-size:.86rem;color:var(--muted);padding:.3rem 0 .3rem .8rem}.film label:hover{text-decoration:underline}
+.film label span+span,.film-stop:checked+label span:first-child{display:none}.film-stop:checked+label span+span{display:inline}
+.film-stop:focus-visible+label{outline:3px solid var(--deep)}
 .ways{margin-top:2.8rem;max-width:760px}.ways h2{font-size:1.7rem;margin:0 0 .6rem}
 @media (max-width:900px){.film img{height:175px}}
 .content .duo{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:0 0 1.1em}.content .duo img{display:block;width:100%}

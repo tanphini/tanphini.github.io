@@ -11,42 +11,11 @@ const sets = [false, true];
 ---
 {list.length > 0 && (
   <section class="film full" aria-label="活動照片" style={`--n:${list.length}`}>
+    <input type="checkbox" id="film-stop" class="film-stop" /><label for="film-stop"><span>暫停</span><span>繼續播放</span></label>
     <div class="film-view"><div class="film-track">
       {sets.map((copy) => <ul aria-hidden={copy ? 'true' : undefined}>{list.map((p) => (
         <li>{p.url ? <a href={p.url} tabindex={copy ? -1 : undefined} {...(p.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><img src={p.src} width={p.w} height={p.h} alt="" /><span>{p.cap}</span></a> : <div><img src={p.src} width={p.w} height={p.h} alt="" /><span>{p.cap}</span></div>}</li>
       ))}</ul>)}
     </div></div>
-    <div class="film-ctl" hidden>
-      <button type="button" data-go="-1" aria-label="上一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-      <button type="button" data-go="1" aria-label="下一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
-    </div>
   </section>
 )}
-<script>
-  // 不自動播放，按箭頭才往前或往後翻（也可以用手指滑）。兩份照片接在一起，走完一份就悄悄跳回開頭。
-  // 電腦關掉「動畫效果」的人改用淡入，不滑動。
-  document.querySelectorAll<HTMLElement>('.film').forEach((f) => {
-    const v = f.querySelector<HTMLElement>('.film-view')!, uls = f.querySelectorAll<HTMLElement>('ul');
-    const li = [...uls[0].children] as HTMLElement[], n = li.length;
-    const calm = matchMedia('(prefers-reduced-motion:reduce)');
-    let busy = false;
-    const loop = () => uls[1].offsetLeft - uls[0].offsetLeft;
-    const at = (i: number) => li[i].offsetLeft - li[0].offsetLeft;
-    const go = (d: number) => {
-      if (busy) return;
-      const L = loop(); let x = v.scrollLeft;
-      if (x >= L - 2) x -= L;
-      if (d < 0 && x < 2) x += L;
-      const pts = [...li.map((_, i) => at(i)), ...li.map((_, i) => at(i) + L)];
-      const far = v.clientWidth * 0.8, next = pts.filter((p) => p > x + 2), prev = pts.filter((p) => p < x - 2);
-      const to = d > 0 ? next.filter((p) => p <= x + far).pop() ?? next[0] : prev.find((p) => p >= x - far) ?? prev[prev.length - 1];
-      if (calm.matches) {
-        busy = true; v.style.opacity = '0';
-        setTimeout(() => { v.scrollLeft = to >= L ? to - L : to; v.style.opacity = ''; busy = false; }, 260);
-      } else { v.scrollLeft = x; v.scrollTo({ left: to, behavior: 'smooth' }); }
-    };
-    if (loop() < v.clientWidth) { uls[1].remove(); return; }
-    f.querySelector<HTMLElement>('.film-ctl')!.hidden = false;
-    f.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.go!)));
-  });
-</script>
