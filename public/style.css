@@ -368,3 +368,14 @@ main{padding-bottom:4rem;min-height:60vh}
 .cmt-write{margin-top:1.4rem}.cmt-write summary{display:inline-block;cursor:pointer;list-style:none;padding:.5rem 1.2rem;border:1px solid var(--ink);border-radius:4px}
 .cmt-write summary::-webkit-details-marker{display:none}.cmt-write[open] summary{background:var(--ink);color:#fff}
 .cmt-write iframe{display:block;width:100%;height:860px;border:0;margin-top:.8rem}
+/* 訂閱教學 */
+.subbox small b{color:var(--ink)}
+.how{margin:2.6rem 0}.how>h2{font-size:1.5rem;margin:0 0 .3rem}.how>p{margin:0 0 1.2rem}
+.how ol{list-style:none;counter-reset:h;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.how li{counter-increment:h}.how li h3{font-size:1.1rem;margin:.8rem 0 .2rem}.how li h3::before{content:counter(h) ". "}.how li p{margin:0;font-size:.95rem}
+.how-pic{height:132px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:.9rem 1rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem;font-size:.88rem;line-height:1.4;color:#665c4b}
+.how-pic b{font-size:1.2rem;color:var(--ink)}
+.how-in{border:1px solid #9b8f79;border-radius:4px;padding:.35rem .6rem}.how-btn{align-self:flex-start;background:var(--ink);color:#fff;border-radius:4px;padding:.3rem 1rem}
+.how-ok{align-self:stretch;text-align:center;background:#087a3b;color:#fff;font-weight:600;border-radius:99px;padding:.45rem .8rem}
+.how-tip{background:var(--tint);border-radius:6px;padding:.8rem 1.1rem;margin:1.6rem 0 0!important}.how-tip b{margin-right:.5rem}
+@media(max-width:760px){.how>h2{font-size:1.15rem}.how ol{grid-template-columns:1fr}.how-pic{height:auto;min-height:104px}.how li h3{font-size:1rem}.how li p{font-size:.9rem}}

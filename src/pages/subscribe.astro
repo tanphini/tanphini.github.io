@@ -7,5 +7,27 @@ import { MAIL_FORM } from '../site.js';
   <header class="page-top"><h1>訂閱文章與活動</h1><p>留下電子信箱，有新文章，或有開放報名的講座時，會自動收到通知信，不用一直回來看。隨時可以取消。</p></header>
   <Subscribe title="用電子信箱訂閱" text="信裡會有標題和連結，點了就能看全文或報名。" />
   {!MAIL_FORM && !process.env.SUB_DEMO && <p class="note">信箱訂閱功能準備中。</p>}
+  {MAIL_FORM && <section class="how" id="how">
+    <h2>訂閱要做兩件事：填信箱、點確認信</h2>
+    <p>只填信箱還不算完成，一定要到自己的信箱點確認信裡的綠色按鈕。</p>
+    <ol>
+      <li>
+        <div class="how-pic" aria-hidden="true"><span class="how-in">name@gmail.com</span><span class="how-btn">訂閱</span></div>
+        <h3>填信箱，按「訂閱」</h3>
+        <p>填完再看一次，信箱有沒有打錯字。</p>
+      </li>
+      <li>
+        <div class="how-pic" aria-hidden="true"><b>Cool!</b><span>Please now click on the confirmation link…</span></div>
+        <h3>跳到英文頁面，可以直接關掉</h3>
+        <p>畫面的意思是「請到信箱點確認連結」，這一頁不用再按什麼。</p>
+      </li>
+      <li>
+        <div class="how-pic" aria-hidden="true"><span>寄件者：follow.it</span><span class="how-ok">Click here to confirm</span></div>
+        <h3>到信箱，點綠色按鈕</h3>
+        <p>打開 follow.it 寄來的信，標題是英文，裡面有「品怡的紀錄空間」。點「Click here to confirm」（按這裡確認），就訂閱完成了。</p>
+      </li>
+    </ol>
+    <p class="how-tip"><b>沒收到信？</b>先看垃圾信件匣。還是沒有，多半是信箱打錯字，請回到上面再填一次。</p>
+  </section>}
   <section class="ways"><h2>用閱讀器訂閱</h2><p>習慣用 Feedly 這類閱讀器的人，可以把這個網址加進去：<br /><b>{new URL('/rss.xml', Astro.site).href}</b></p></section>
 </Base>
