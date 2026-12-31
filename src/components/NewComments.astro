@@ -1,0 +1,40 @@
+---
+// 新留言：讀者填 Google 表單 → 品怡在試算表「公開」欄打勾 → 這裡自動顯示
+// 只讀得到「網站顯示」分頁（已勾選的暱稱、留言、回覆）；文章用最後面的 #代號 辨認
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfPWDB2BoejWs5KVrwZ2oB50ONc9KzRvLg38LQoqNDJpDqSWA/viewform';
+const CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR6mzyDjrjX2JPwnS34cevp0HGrBitMqx_c83vUlpQ35WYdpox8btOrPthGhWBX0IiC4V1RfxKcjOy5/pub?gid=689473534&single=true&output=csv';
+const { id, title } = Astro.props;
+const src = `${FORM}?usp=pp_url&entry.642219687=${encodeURIComponent(`${title} #${id}`)}`;
+---
+<div class="cmt-new" data-id={id} data-csv={CSV}></div>
+<details class="cmt-write" data-src={`${src}&embedded=true`}>
+  <summary>寫留言</summary>
+  <p class="small">不用登入。留言看過之後才會顯示，不會馬上出現。</p>
+  <p class="small">表單沒有出現的話，<a href={src} target="_blank" rel="noopener">請按這裡開啟</a>。</p>
+</details>
+<script is:inline>
+  (() => {
+    const w = document.querySelector('.cmt-write');
+    w.addEventListener('toggle', () => {
+      if (!w.open || w.querySelector('iframe')) return;
+      const f = document.createElement('iframe'); f.src = w.dataset.src; f.title = '留言表單'; w.append(f);
+    });
+    const rows = (s) => { const o = [[]]; let c = '', q = false;
+      for (let i = 0; i < s.length; i++) { const x = s[i];
+        if (q) { if (x === '"') { if (s[i + 1] === '"') { c += x; i++; } else q = false; } else c += x; }
+        else if (x === '"') q = true; else if (x === ',') { o.at(-1).push(c); c = ''; }
+        else if (x === '\n') { o.at(-1).push(c); c = ''; o.push([]); } else if (x !== '\r') c += x; }
+      o.at(-1).push(c); return o; };
+    const el = (t, k, v) => { const e = document.createElement(t); if (k) e.className = k; if (v) e.textContent = v; return e; };
+    const who = (n, d) => { const e = el('div', 'who'); e.append(el('b', '', n)); if (d) e.append(el('time', '', d)); return e; };
+    const box = document.querySelector('.cmt-new');
+    fetch(box.dataset.csv).then((r) => (r.ok ? r.text() : '')).then((t) => {
+      for (const [art, date, name, text, reply] of rows(t)) {
+        if (!text || (art || '').trim().split('#').pop() !== box.dataset.id) continue;
+        const c = el('div', 'cmt'); c.append(who(name, date), el('p', '', text));
+        if (reply) { const r = el('div', 'reply'); r.append(who('品怡回覆'), el('p', '', reply)); c.append(r); }
+        box.append(c);
+      }
+    }).catch(() => {});
+  })();
+</script>
