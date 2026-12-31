@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SITE, CATEGORIES } from '../site.js';
+import Visits from '../components/Visits.astro';
 // 樣式檔一改，網址就跟著變，瀏覽器不會再用到舊的
 const css = '/style.css?v=' + createHash('md5').update(readFileSync('public/style.css')).digest('hex').slice(0, 8);
 const locked = existsSync('public/private.json'); // 設好密碼、放進 private.json 後，頁尾才出現密碼文章
@@ -54,7 +55,7 @@ const full = title ? `${title}｜${SITE.title}` : `${SITE.name}｜${SITE.title}`
   </header>
   <main class="wrap"><slot /></main>
   <footer class="foot"><div class="wrap">
-    <div class="foot-id"><b>{SITE.name}</b><span>{SITE.roman}</span><p>高雄市國小台語教師</p></div>
+    <div class="foot-id"><b>{SITE.name}</b><span>{SITE.roman}</span><p>高雄市國小台語教師</p><Visits /></div>
     <nav aria-label="頁尾選單">
       {CATEGORIES.map((c) => <a href={`/category/${c.slug}/`}>{c.label}</a>)}
       <a href="/arts/">音樂與傳統藝術</a><a href="/about/">關於我</a>

@@ -361,3 +361,6 @@ main{padding-bottom:4rem;min-height:60vh}
   .foot-c{margin-top:.8rem}
 }
 #posts:has(+section){margin-bottom:3.4rem}
+/* 頁尾累積人次 */
+.foot .visits{margin:.5rem 0 0;font-size:.9rem}.foot .visits b{display:inline;font:inherit;font-weight:600}.foot .visits span{display:inline-block;margin:0}
+@media(max-width:900px){.foot .visits{flex-basis:100%;margin:0}}
