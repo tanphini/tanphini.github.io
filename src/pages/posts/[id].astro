@@ -3,6 +3,7 @@ import { words } from '../../words.js';
 import Subscribe from '../../components/Subscribe.astro';
 import Base from '../../layouts/Base.astro';
 import Row from '../../components/Row.astro';
+import NewComments from '../../components/NewComments.astro';
 import { ALL, inCat, pretty } from '../../site.js';
 // 來找資料的人，順便看看課堂是怎麼上的：依文章輪流挑三篇有照片的教學現場
 const SHOW = ALL.filter((x) => inCat(x, 'teach') && x.thumb);
@@ -37,7 +38,7 @@ const near = same.filter((x) => x.id !== p.id).slice(Math.max(0, i - 1), Math.ma
         {m.reply && <div class="reply"><div class="who"><b>品怡回覆</b><time>{m.reply.date}</time></div><p>{m.reply.text}</p></div>}
       </div>
     ))}
-    <div class="new-cmt">新留言功能準備中（讀者免註冊就能留言）。</div>
+    <NewComments id={p.id} title={p.title} />
   </section>
   {teach.length > 0 && <section class="near"><h2>我的台語課</h2><div class="rows">{teach.map((x) => <Row p={x} cat={false} />)}</div></section>}
   {near.length > 0 && <section class="near"><h2>同分類的文章</h2><div class="rows">{near.map((x) => <Row p={x} cat={false} />)}</div></section>}

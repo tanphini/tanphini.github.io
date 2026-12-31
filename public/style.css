@@ -104,7 +104,6 @@ main{padding-bottom:4rem;min-height:60vh}
 .cmt{border-top:1px solid var(--line);padding:1rem 0}.cmt p{margin:.2rem 0}
 .who{display:flex;gap:.8rem;align-items:baseline}.who time{color:var(--muted);font-size:.88rem}
 .reply{margin:.7rem 0 0 1.4rem;padding:.7rem 1rem;background:var(--tint);border-radius:4px}
-.new-cmt{border-block:1px solid var(--line);padding:1rem 0;color:var(--muted)}
 .near{margin-top:3.4rem}
 /* 影片與曲目 */
 .vgroup{margin:0 0 3.4rem}section[id]{scroll-margin-top:7rem}
