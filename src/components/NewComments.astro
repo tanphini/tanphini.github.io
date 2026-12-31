@@ -17,7 +17,10 @@ const src = `${FORM}?usp=pp_url&entry.642219687=${encodeURIComponent(`${title} #
     const w = document.querySelector('.cmt-write');
     w.addEventListener('toggle', () => {
       if (!w.open || w.querySelector('iframe')) return;
-      const f = document.createElement('iframe'); f.src = w.dataset.src; f.title = '留言表單'; w.append(f);
+      const f = document.createElement('iframe'); f.src = w.dataset.src; f.title = '留言表單'; let n = 0;
+      // 送出後表單會換成一小段感謝文字，框跟著變矮，畫面拉回來
+      f.addEventListener('load', () => { if (++n > 1) { f.style.height = '260px'; w.scrollIntoView({ block: 'center' }); } });
+      w.append(f);
     });
     const rows = (s) => { const o = [[]]; let c = '', q = false;
       for (let i = 0; i < s.length; i++) { const x = s[i];
