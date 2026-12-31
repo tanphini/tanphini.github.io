@@ -1,0 +1,17 @@
+---
+// 累積人次＝痞客邦時期的 827,008（2026-12-31）＋新網站 GoatCounter 的總人次
+// 抓不到新人次時，至少顯示痞客邦的數字
+const START = 827008;
+const CODE = 'tanphini';
+---
+<p class="visits">累積人次 <b data-start={START} data-src={`https://${CODE}.goatcounter.com/counter/TOTAL.json`}>{START.toLocaleString('en-US')}</b><span>（含痞客邦時期）</span></p>
+<script is:inline data-goatcounter={`https://${CODE}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>
+<script is:inline>
+  (() => {
+    const b = document.querySelector('.visits b');
+    fetch(b.dataset.src).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const n = d && parseInt(String(d.count).replace(/\D/g, ''), 10);
+      if (n) { b.textContent = (Number(b.dataset.start) + n).toLocaleString('en-US'); b.dataset.new = n; }
+    }).catch(() => {});
+  })();
+</script>
